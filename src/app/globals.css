@@ -999,6 +999,38 @@ body {
   background: linear-gradient(145deg, #c2b0d7, #7851a9 55%, #49345f);
 }
 
+.ut-arrival-art-wearable {
+  background: linear-gradient(145deg, #ded4ea, #bba8cf 56%, #9279ad);
+}
+
+.ut-arrival-art-audio {
+  background: linear-gradient(145deg, #d7d0e7, #a89ac8 56%, #75649c);
+}
+
+.ut-arrival-art-laptop {
+  background: linear-gradient(145deg, #d4dfeb, #9aaec8 56%, #697f9f);
+}
+
+.ut-arrival-art-processor {
+  background: linear-gradient(145deg, #d8d1e6, #a291bc 56%, #6f5c8c);
+}
+
+.ut-arrival-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #fff;
+  background: rgb(48 34 66 / 24%);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
 .ut-product-art > svg {
   position: relative;
   z-index: 1;
@@ -1398,6 +1430,13 @@ body {
   .ut-product-art-label {
     top: 8px;
     left: 8px;
+    font-size: 9px;
+  }
+
+  .ut-arrival-badge {
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px;
     font-size: 9px;
   }
 
