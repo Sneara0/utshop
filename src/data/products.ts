@@ -1,0 +1,536 @@
+export type StoreProduct = {
+  slug: string;
+  name: string;
+  category: string;
+  priceUsd: number | null;
+  summary: string;
+  description: string;
+  images: string[];
+  features: string[];
+};
+
+const featuredImagePath = (filename: string) =>
+  `/Featured%20categories/${filename}`;
+
+const arrivalImagePath = (filename: string) =>
+  `/new%20arrivals/${encodeURIComponent(filename)}`;
+
+const bestSellingImagePath = (filename: string) =>
+  `/Best%20Selling/${encodeURIComponent(filename)}`;
+
+const categoryProductImagePath = (category: string, filename: string) =>
+  `/category-products/${category}/${filename}`;
+
+const smartCeilingFan: StoreProduct = {
+  slug: "smart-ceiling-fan-with-light",
+  name: "Smart Ceiling Fan with Light",
+  category: "Smart home",
+  priceUsd: 85,
+  summary: "App and remote control with integrated light",
+  description:
+    "A high-volume ceiling fan with integrated lighting and app and remote control options.",
+  images: [
+    arrivalImagePath(
+      "1756644449-H9af79d73c30e4d7cb76360ced03f10e5S.jpg_960x960q80.jpg",
+    ),
+    featuredImagePath(
+      "1756645645-60_72_INCH_High_air_Volume_Ceiling_Fan_With_Light_by_APP_and_Remote_Control.jpg",
+    ),
+    featuredImagePath(
+      "1753877482-Hcb7f6b847e654c4392e4df853e7044131.jpg_960x960q80.jpg",
+    ),
+    featuredImagePath(
+      "1753877453-Hc27fce788b0448d5b8d051dbab74603a2.jpg_960x960q80.jpg",
+    ),
+    featuredImagePath(
+      "1753877416-H290356173066404fa15816613b01ba9fb.jpg_960x960q80.jpg",
+    ),
+    featuredImagePath(
+      "1753877400-H709ced8465cb44fc88d164efc7ccc49a6.jpg_960x960q80.jpg",
+    ),
+  ],
+  features: [
+    "High-volume airflow",
+    "Integrated light",
+    "App and remote control",
+  ],
+};
+
+export const popularProducts: StoreProduct[] = [
+  {
+    slug: "kalobee-gw13-pro-smartwatch",
+    name: "Kalobee GW13 Pro Smart Watch",
+    category: "Wearable tech",
+    priceUsd: null,
+    summary: "Bluetooth calling and fitness tracking",
+    description:
+      "A versatile smartwatch with Bluetooth calling, fitness tracking, and multiple strap styles.",
+    images: [
+      "1782285723-Kalobee_GW13_PRO_Smart_Watch_with_Bluetooth_Calling___Fitness_Tracker__1_.jpg",
+      "1782285671-Kalobee_GW13_PRO_Smart_Watch_with_Bluetooth_Calling___Fitness_Tracker__5_.jpeg",
+      "1782285656-Kalobee_GW13_PRO_Smart_Watch_with_Bluetooth_Calling___Fitness_Tracker__1_.jpeg",
+      "1782285711-Kalobee_GW13_PRO_Smart_Watch_with_Bluetooth_Calling___Fitness_Tracker__2_.jpeg",
+      "1782285698-Kalobee_GW13_PRO_Smart_Watch_with_Bluetooth_Calling___Fitness_Tracker__3_.jpeg",
+    ].map(featuredImagePath),
+    features: [
+      "Bluetooth calling",
+      "Fitness and health tracking",
+      "Multiple interchangeable strap styles",
+    ],
+  },
+  {
+    slug: "kalobee-sk44-smartwatch",
+    name: "Kalobee SK44 Smartwatch",
+    category: "Wearable tech",
+    priceUsd: null,
+    summary: "AMOLED display with interchangeable straps",
+    description:
+      "A Kalobee smartwatch with an AMOLED display, health monitoring, and interchangeable straps.",
+    images: [
+      "1782536552-KALOBEE_SK44_Smartwatch__1_.jpg",
+    ].map(featuredImagePath),
+    features: [
+      "AMOLED display",
+      "Health monitoring",
+      "Interchangeable straps",
+    ],
+  },
+  {
+    slug: "emeet-pixy-ptz-webcam",
+    name: "EMEET PIXY PTZ Webcam",
+    category: "Video & conferencing",
+    priceUsd: null,
+    summary: "Dual-camera webcam for streaming and calls",
+    description:
+      "A dual-camera PTZ webcam designed for video calls, streaming, and content creation.",
+    images: [
+      "1761392827-EMEET_PIXY.jpg",
+      "1761392861-EMEET_PIXY__1_.webp",
+      "1761392886-EMEET_PIXY__2_.webp",
+      "1761392900-EMEET_PIXY__3_.webp",
+      "1761392919-EMEET_PIXY__4_.webp",
+      "1761392933-EMEET_PIXY__5_.webp",
+    ].map(featuredImagePath),
+    features: [
+      "Dual-camera imaging",
+      "Pan, tilt, and zoom design",
+      "For streaming, meetings, and content creation",
+    ],
+  },
+  {
+    slug: "smart-pet-feeder",
+    name: "Tuya Smart Pet Feeder",
+    category: "Smart home",
+    priceUsd: null,
+    summary: "App-connected automatic pet feeding",
+    description:
+      "An automatic pet feeder with app controls for managing feeding schedules and checking in remotely.",
+    images: [
+      "1748782900-Hbcb3c481d75e44c4b0931b6c09f7448bf.png_720x720q50.jpg",
+      "1751444713-tuya1.jpg",
+      "1748782936-H584dc66c0864478ea5a9cd26d2be5accZ.jpg_720x720q50.jpg",
+      "1748782925-Hfd55c90a0d1e4c67b0c476597624433dC.jpg_720x720q50.jpg",
+      "1748782911-Hddd961fd88234b4e846b0067da6a5279q.jpg_720x720q50.jpg",
+    ].map(featuredImagePath),
+    features: [
+      "Automatic feeding schedules",
+      "App control",
+      "Remote check-in with built-in camera",
+    ],
+  },
+  smartCeilingFan,
+];
+
+export const newArrivals: StoreProduct[] = [
+  {
+    slug: "pultop-laptop-docking-station",
+    name: "PULWTOP Laptop Docking Station",
+    category: "Computer accessories",
+    priceUsd: 89.99,
+    summary: "Laptop docking station",
+    description: "A docking station designed to expand laptop connectivity.",
+    images: [
+      arrivalImagePath("1780727873-PULWTOP_Laptop_Docking_Station.jpg"),
+    ],
+    features: ["Laptop docking station", "Computer accessories"],
+  },
+  {
+    slug: "emeet-smartcam-s600l",
+    name: "EMEET SmartCam S600L",
+    category: "Video conferencing",
+    priceUsd: 120,
+    summary: "Camera for video meetings",
+    description: "An EMEET SmartCam for video meetings and conferencing.",
+    images: [arrivalImagePath("1775551343-EMEET_SmartCam_S600L__1_.webp")],
+    features: ["Video conferencing camera"],
+  },
+  {
+    slug: "emeet-officecore-m0-plus",
+    name: "EMEET OfficeCore M0 Plus",
+    category: "Conference speakerphone",
+    priceUsd: 65,
+    summary: "Speakerphone for calls and meetings",
+    description: "An EMEET speakerphone for calls and conference meetings.",
+    images: [arrivalImagePath("1761112927-EMEET_OfficeCore_M0_Plus__1_.webp")],
+    features: ["Conference speakerphone"],
+  },
+  {
+    slug: "120w-5-port-fast-charger",
+    name: "120W 5-Port Fast Charger",
+    category: "Charging accessories",
+    priceUsd: 65,
+    summary: "120W charger with five ports",
+    description: "A 120W fast charger with five ports.",
+    images: [
+      arrivalImagePath(
+        "1758603389-120W_Fast_Charger_5_Ports__3PD_Type_C_and_2_USB___1_.jpg",
+      ),
+    ],
+    features: ["120W charging", "Five charging ports"],
+  },
+  smartCeilingFan,
+  {
+    slug: "ub200t-headset",
+    name: "EMEET UB200T Headset",
+    category: "Office audio",
+    priceUsd: null,
+    summary: "Headset for office audio",
+    description: "A headset for office calls and audio.",
+    images: [arrivalImagePath("1789362811-UB200T.jpg")],
+    features: ["Office headset"],
+  },
+  {
+    slug: "emeet-pixy-wireless-2",
+    name: "EMEET PIXY Wireless 2",
+    category: "Wireless webcam",
+    priceUsd: null,
+    summary: "Wireless webcam",
+    description: "An EMEET PIXY wireless webcam.",
+    images: [arrivalImagePath("1785213484-EMEET_PIXY_Wireless_2.webp")],
+    features: ["Wireless webcam"],
+  },
+  {
+    slug: "emeet-r2-webcam",
+    name: "EMEET R2 Webcam",
+    category: "Video conferencing",
+    priceUsd: null,
+    summary: "Webcam for video conferencing",
+    description: "An EMEET R2 webcam for video conferencing.",
+    images: [arrivalImagePath("1785131043-r2_front.webp")],
+    features: ["Video conferencing webcam"],
+  },
+  {
+    slug: "bluetooth-smart-glasses",
+    name: "Bluetooth Smart Glasses",
+    category: "Wearable tech",
+    priceUsd: null,
+    summary: "Bluetooth glasses for calls and music",
+    description:
+      "Bluetooth glasses for voice calls and music listening, with anti-blue-light lenses.",
+    images: [
+      arrivalImagePath(
+        "Anti-Blue-Light-Multi-Function-Intelligent-for-Bluetooth-Glasses-Voice-Call-Music-Listening-1.jpg",
+      ),
+    ],
+    features: [
+      "Bluetooth voice calls",
+      "Music listening",
+      "Anti-blue-light lenses",
+    ],
+  },
+  {
+    slug: "inbertec-noise-cancelling-usb-headset",
+    name: "Inbertec Noise-Cancelling Headset",
+    category: "Office audio",
+    priceUsd: null,
+    summary: "USB and 3.5mm office headset",
+    description:
+      "A noise-cancelling Inbertec headset for office or home use with USB and 3.5mm connections.",
+    images: [
+      arrivalImagePath(
+        "Inbertec-Standard-Noise-Cancelling-USB-3.5mm-Head-Phone-for-office-Home-Duo-C10DJU-3.webp",
+      ),
+    ],
+    features: ["Noise-cancelling headset", "USB and 3.5mm connections"],
+  },
+];
+
+export const bestSellingCatalogProducts: StoreProduct[] = [
+  {
+    slug: "ihomey-3-in-1-bladeless-tower-fan",
+    name: "IHomey 3-in-1 Bladeless Tower Fan",
+    category: "Home appliances",
+    priceUsd: null,
+    summary: "Cold and hot bladeless tower fan with air purifier",
+    description:
+      "An IHomey 3-in-1 cold and hot bladeless tower fan with an air purifier.",
+    images: [
+      bestSellingImagePath(
+        "1748858457-IHomey_3_In_1_Cold_And_Hot_Bladeless_Electric_Tower_Fan_With_Air_Purifier_AM-046__1_.jpg",
+      ),
+      bestSellingImagePath(
+        "1748858468-IHomey_3_In_1_Cold_And_Hot_Bladeless_Electric_Tower_Fan_With_Air_Purifier_AM-046__2_.jpg",
+      ),
+    ],
+    features: ["Cold and hot fan", "Bladeless design", "Air purifier"],
+  },
+  {
+    slug: "laptop-ram",
+    name: "Laptop RAM",
+    category: "Computer components",
+    priceUsd: 25,
+    summary: "Memory module for laptops",
+    description: "Laptop RAM for compatible computer systems.",
+    images: [bestSellingImagePath("1750657270-laptop_ram.jpg")],
+    features: ["Laptop memory module"],
+  },
+  {
+    slug: "emeet-geniuscall-hs50",
+    name: "EMEET GeniusCall HS50",
+    category: "Office audio",
+    priceUsd: 39.99,
+    summary: "Headset for calls and meetings",
+    description: "An EMEET GeniusCall HS50 headset for calls and meetings.",
+    images: [bestSellingImagePath("1761472044-EMEET_GeniusCall_HS50__1_.webp")],
+    features: ["Office headset", "Calls and meetings"],
+  },
+  {
+    slug: "dell-emc-poweredge-t440-tower-server",
+    name: "Dell EMC PowerEdge T440 Tower Server",
+    category: "Servers",
+    priceUsd: null,
+    summary: "Dell EMC PowerEdge T440 tower server",
+    description: "A Dell EMC PowerEdge T440 tower server.",
+    images: [
+      bestSellingImagePath("Dell-EMC-PowerEdge-T440-Tower-Server.webp"),
+    ],
+    features: ["Tower server"],
+  },
+  {
+    slug: "dg08-bone-conduction-headphones",
+    name: "DG08 Bone-Conduction Headphones",
+    category: "Audio",
+    priceUsd: null,
+    summary: "Wireless bone-conduction headphones",
+    description:
+      "DG08 wireless bone-conduction headphones with Bluetooth 5.3, IPX6 rating, and a microphone.",
+    images: [
+      bestSellingImagePath(
+        "DG08-Bone-Conduction-Headphones-BT5.3-Wireless-Earphones-IPX6-with-Mic.webp",
+      ),
+    ],
+    features: [
+      "Bone-conduction design",
+      "Bluetooth 5.3",
+      "IPX6 water resistance",
+      "Built-in microphone",
+    ],
+  },
+  {
+    slug: "digital-display-mini-handheld-fan",
+    name: "Digital Display Mini Handheld Fan",
+    category: "Home appliances",
+    priceUsd: null,
+    summary: "Rechargeable foldable mini fan",
+    description:
+      "A USB-rechargeable, high-speed foldable mini handheld fan with a digital display.",
+    images: [
+      bestSellingImagePath(
+        "Digital-Display-USB-Rechargeable-High-Speed-Mini-Hand-Held-Foldable-Cooling-Fan-3.jpg",
+      ),
+    ],
+    features: [
+      "USB rechargeable",
+      "Digital display",
+      "Foldable handheld design",
+    ],
+  },
+  {
+    slug: "utim-pen-drive",
+    name: "UTIM Pen Drive",
+    category: "Storage",
+    priceUsd: null,
+    summary: "UTIM USB flash drive",
+    description: "A UTIM USB pen drive for portable file storage.",
+    images: [bestSellingImagePath("utim-pendrive-1.png")],
+    features: ["Portable USB storage"],
+  },
+  {
+    slug: "utim-desktop-ram",
+    name: "UTIM Desktop RAM",
+    category: "Computer components",
+    priceUsd: null,
+    summary: "Memory module for desktop computers",
+    description: "UTIM RAM for compatible desktop computer systems.",
+    images: [bestSellingImagePath("utim-resktop-ram.webp")],
+    features: ["Desktop memory module"],
+  },
+];
+
+const additionalCategoryProducts: StoreProduct[] = [
+  {
+    slug: "eset-internet-security-single-user",
+    name: "ESET Internet Security Single User for 1 Year",
+    category: "Software",
+    priceUsd: null,
+    summary: "ESET Internet Security license for one user, valid for one year",
+    description:
+      "A one-year ESET Internet Security license for a single user.",
+    images: [
+      categoryProductImagePath(
+        "software",
+        "eset-internet-security-single-user-1-year.png",
+      ),
+    ],
+    features: ["Internet security software", "Single-user license", "1-year term"],
+  },
+  {
+    slug: "microsoft-office-professional-plus-2021",
+    name: "Microsoft Office Professional Plus 2021",
+    category: "Software",
+    priceUsd: null,
+    summary: "Microsoft Office Professional Plus 2021",
+    description: "Microsoft Office Professional Plus 2021 software license.",
+    images: [
+      categoryProductImagePath(
+        "software",
+        "microsoft-office-professional-plus-2021.png",
+      ),
+    ],
+    features: ["Office productivity software", "2021 edition"],
+  },
+  {
+    slug: "microsoft-windows-11-professional",
+    name: "Microsoft Windows 11 Professional",
+    category: "Software",
+    priceUsd: null,
+    summary: "Microsoft Windows 11 Professional",
+    description: "Microsoft Windows 11 Professional software license.",
+    images: [categoryProductImagePath("software", "windows-11-pro.png")],
+    features: ["Windows operating system", "Professional edition"],
+  },
+  {
+    slug: "microsoft-windows-10-professional",
+    name: "Microsoft Windows 10 Professional",
+    category: "Software",
+    priceUsd: null,
+    summary: "Microsoft Windows 10 Professional",
+    description: "Microsoft Windows 10 Professional software license.",
+    images: [categoryProductImagePath("software", "windows-10-pro.png")],
+    features: ["Windows operating system", "Professional edition"],
+  },
+  {
+    slug: "kaspersky-internet-security",
+    name: "Kaspersky Internet Security 1 User 1 Year",
+    category: "Software",
+    priceUsd: null,
+    summary: "Kaspersky Internet Security for one user, valid for one year",
+    description:
+      "A one-year Kaspersky Internet Security license for a single user.",
+    images: [
+      categoryProductImagePath("software", "kaspersky-internet-security.png"),
+    ],
+    features: ["Internet security software", "Single-user license", "1-year term"],
+  },
+  {
+    slug: "eset-internet-security-3-users",
+    name: "ESET Internet Security 3 Users 1 Year",
+    category: "Software",
+    priceUsd: null,
+    summary: "ESET Internet Security license for three users, valid for one year",
+    description:
+      "A one-year ESET Internet Security license for up to three users.",
+    images: [
+      categoryProductImagePath(
+        "software",
+        "eset-internet-security-3-users.png",
+      ),
+    ],
+    features: ["Internet security software", "Three-user license", "1-year term"],
+  },
+  {
+    slug: "kstar-hp930c-3000va",
+    name: "KSTAR HP930C 3000VA Online UPS",
+    category: "UPS & Power Solution",
+    priceUsd: null,
+    summary: "KSTAR HP930C 3000VA online UPS",
+    description: "A KSTAR HP930C 3000VA online UPS for backup power.",
+    images: [
+      categoryProductImagePath("ups", "kstar-hp930c-3000va.png"),
+    ],
+    features: ["3000VA capacity", "Online UPS"],
+  },
+  {
+    slug: "prolink-650va-offline-ups",
+    name: "Prolink 650VA Offline UPS",
+    category: "UPS & Power Solution",
+    priceUsd: null,
+    summary: "Prolink 650VA offline UPS",
+    description: "A Prolink 650VA offline UPS for backup power.",
+    images: [
+      categoryProductImagePath("ups", "prolink-650va-offline.png"),
+    ],
+    features: ["650VA capacity", "Offline UPS"],
+  },
+  {
+    slug: "kstar-memo-iii-6kva",
+    name: "KSTAR MEMO III 6K S 6KVA UPS",
+    category: "UPS & Power Solution",
+    priceUsd: null,
+    summary: "KSTAR MEMO III 6K S 6KVA UPS",
+    description: "A KSTAR MEMO III 6K S 6KVA backup power UPS.",
+    images: [
+      categoryProductImagePath("ups", "kstar-memo-iii-6kva.png"),
+    ],
+    features: ["6KVA capacity", "KSTAR MEMO III series"],
+  },
+  {
+    slug: "kstar-650va-offline-ups",
+    name: "KSTAR 650VA Offline UPS",
+    category: "UPS & Power Solution",
+    priceUsd: null,
+    summary: "KSTAR 650VA offline UPS",
+    description: "A KSTAR 650VA offline UPS for backup power.",
+    images: [
+      categoryProductImagePath("ups", "kstar-650va-offline.png"),
+    ],
+    features: ["650VA capacity", "Offline UPS"],
+  },
+  {
+    slug: "prolink-1200va-offline-ups",
+    name: "Prolink 1200VA Offline UPS",
+    category: "UPS & Power Solution",
+    priceUsd: null,
+    summary: "Prolink 1200VA offline UPS",
+    description: "A Prolink 1200VA offline UPS for backup power.",
+    images: [
+      categoryProductImagePath("ups", "prolink-1200va-offline.png"),
+    ],
+    features: ["1200VA capacity", "Offline UPS"],
+  },
+];
+
+const productsBySlug = new Map<string, StoreProduct>();
+
+for (const product of [
+  ...popularProducts,
+  ...newArrivals,
+  ...bestSellingCatalogProducts,
+  ...additionalCategoryProducts,
+]) {
+  productsBySlug.set(product.slug, product);
+}
+
+export const products = [...productsBySlug.values()];
+
+export function getProductBySlug(slug: string) {
+  return products.find((product) => product.slug === slug);
+}
+
+export function getCategorySlug(category: string) {
+  return category
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

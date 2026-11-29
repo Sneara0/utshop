@@ -1,0 +1,130 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ShoppingCart } from "lucide-react";
+import { useState } from "react";
+import { useCart } from "@/components/CartProvider";
+import type { StoreProduct } from "@/data/products";
+
+const VISIBLE_OPTIONS = 3;
+
+export default function CatalogProductCard({
+  product,
+}: {
+  product: StoreProduct;
+}) {
+  const { addItem } = useCart();
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [showMoreOptions, setShowMoreOptions] = useState(false);
+  const [added, setAdded] = useState(false);
+  const visibleImages = product.images.slice(0, VISIBLE_OPTIONS);
+  const extraImages = product.images.slice(VISIBLE_OPTIONS);
+  const optionsId = `product-options-${product.slug}`;
+
+  function selectImage(index: number) {
+    setSelectedImage(index);
+    setShowMoreOptions(false);
+  }
+
+  function renderOption(index: number) {
+    return (
+      <button
+        aria-label={`Show product image ${index + 1}`}
+        aria-pressed={selectedImage === index}
+        className={`ut-card-option${selectedImage === index ? " ut-card-option-active" : ""}`}
+        key={product.images[index]}
+        onClick={() => selectImage(index)}
+        type="button"
+      >
+        <Image
+          alt=""
+          fill
+          sizes="36px"
+          src={product.images[index]}
+        />
+      </button>
+    );
+  }
+
+  return (
+    <article className="ut-catalog-card">
+      <div className="ut-catalog-card-media">
+        <Link
+          aria-label={`View ${product.name} details`}
+          className="ut-catalog-card-image-link"
+          href={`/products/${product.slug}`}
+        >
+          <div className="ut-catalog-card-image">
+            <Image
+              alt={product.name}
+              fill
+              priority={false}
+              sizes="(max-width: 560px) 90vw, (max-width: 900px) 44vw, 390px"
+              src={product.images[selectedImage]}
+            />
+          </div>
+        </Link>
+        <span className="ut-catalog-card-category">{product.category}</span>
+      </div>
+      <div className="ut-catalog-card-copy">
+        <h3>
+          <Link href={`/products/${product.slug}`}>{product.name}</Link>
+        </h3>
+        <p>{product.summary}</p>
+        {product.images.length > 1 && (
+          <div className="ut-card-options">
+            {visibleImages.map((_, index) => renderOption(index))}
+            {extraImages.length > 0 && (
+              <>
+                <button
+                  aria-controls={optionsId}
+                  aria-expanded={showMoreOptions}
+                  aria-label={`${showMoreOptions ? "Hide" : "Show"} ${extraImages.length} more product image options`}
+                  className="ut-card-more-trigger"
+                  onClick={() => setShowMoreOptions((isOpen) => !isOpen)}
+                  type="button"
+                >
+                  {showMoreOptions ? "−" : `+${extraImages.length}`}
+                </button>
+                {showMoreOptions && (
+                  <div
+                    className="ut-card-option-popover"
+                    id={optionsId}
+                    role="group"
+                    aria-label="More product image options"
+                  >
+                    {extraImages.map((_, index) =>
+                      renderOption(index + VISIBLE_OPTIONS),
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        <div className="ut-catalog-card-actions">
+          <Link
+            className="ut-catalog-card-details"
+            href={`/products/${product.slug}`}
+          >
+            View details
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <button
+            className="ut-catalog-card-add"
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
+            onClick={() => {
+              addItem(product.slug);
+              setAdded(true);
+            }}
+          >
+            {added ? "Added" : "Add to Cart"}
+            <ShoppingCart size={15} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

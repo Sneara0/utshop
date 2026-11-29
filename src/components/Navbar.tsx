@@ -21,6 +21,7 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+import { useCart } from "@/components/CartProvider";
 
 const categories = [
   {
@@ -61,6 +62,7 @@ const categories = [
 ];
 
 export default function Navbar() {
+  const { itemCount } = useCart();
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -103,9 +105,13 @@ export default function Navbar() {
           <Link href="/wishlist" aria-label="Wishlist">
             <Heart size={24} strokeWidth={1.8} />
           </Link>
-          <Link href="/cart" aria-label="Shopping cart" className="ut-cart">
+          <Link
+            href="/cart"
+            aria-label={`Shopping cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+            className="ut-cart"
+          >
             <ShoppingCart size={24} strokeWidth={1.8} />
-            <span>0</span>
+            <span>{itemCount > 99 ? "99+" : itemCount}</span>
           </Link>
           <Link href="/track-order" aria-label="Track order" className="ut-track">
             <PackageCheck size={23} strokeWidth={1.8} />

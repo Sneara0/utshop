@@ -1,9 +1,13 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
+import BestSellingProducts from "@/components/BestSellingProducts";
+import PromotionalBanners from "@/components/PromotionalBanners";
+import CategoryProductShowcase from "@/components/CategoryProductShowcase";
 import PopularProducts from "@/components/PopularProducts";
-import FeaturedCategories from "@/components/FeaturedCategories";
 import NewArrivals from "@/components/NewArrivals";
+import FeaturedCategories from "@/components/FeaturedCategories";
+import AuthorizedBrands from "@/components/AuthorizedBrands";
 
 export default function Home() {
   return (
@@ -11,9 +15,14 @@ export default function Home() {
       <Navbar />
       <main className="min-h-screen bg-white">
         <HeroSection />
+        
         <FeaturedCategories />
         <NewArrivals />
+        <BestSellingProducts />
+        <PromotionalBanners />
+        <CategoryProductShowcase />
         <PopularProducts />
+        <AuthorizedBrands />
       </main>
       <Footer />
     </>

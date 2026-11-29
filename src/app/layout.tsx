@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CartProvider } from "@/components/CartProvider";
+import { WishlistProvider } from "@/components/WishlistProvider";
 import GsapProvider from "@/components/shared/GsapProvider";
 import SmoothScrollProvider from "@/components/shared/SmoothScrollProvider";
 import "./globals.css";
@@ -26,9 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <GsapProvider>
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        </GsapProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <GsapProvider>
+              <SmoothScrollProvider>{children}</SmoothScrollProvider>
+            </GsapProvider>
+          </WishlistProvider>
+        </CartProvider>
       </body>
     </html>
   );

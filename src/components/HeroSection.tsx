@@ -1,81 +1,169 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Headphones,
-  Laptop,
-  Smartphone,
-  Sparkles,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
-export default function HeroSection() {
-  return (
-    <section className="ut-hero" aria-labelledby="ut-hero-title">
-      <div className="ut-hero-copy">
-        <div className="ut-hero-eyebrow">
-          <Sparkles size={15} />
-          <span>Your everyday tech store</span>
-        </div>
-        <h1 id="ut-hero-title">
-          Technology that
-          <br />
-          moves you <span>forward.</span>
-        </h1>
-        <p>
-          Discover gadgets, computers, and accessories made to keep up with
-          everything you do.
-        </p>
-        <div className="ut-hero-actions">
-          <Link className="ut-hero-primary" href="/products">
-            Explore products
-            <ArrowRight size={18} />
-          </Link>
-          <Link className="ut-hero-secondary" href="/categories">
-            Browse categories
-          </Link>
-        </div>
-        <div className="ut-hero-highlights" aria-label="Shop collections">
-          <span>Gadgets</span>
-          <i />
-          <span>Computing</span>
-          <i />
-          <span>Accessories</span>
-        </div>
-      </div>
+const heroSlides = [
+  {
+    src: "/hero/1748862065-02_Main_Banner_592_x_276.jpg",
+    alt: "Wireless headphone lifestyle banner",
+    href: "/category/gadget-entertainment/headphones-earbuds",
+  },
+  {
+    src: "/hero/1755506480-1751951356-mobile-01-Main-Banner_-750-x-362-pixels.jpg",
+    alt: "Smart home and office Bluetooth speaker",
+    href: "/category/gadget-entertainment",
+  },
+];
 
-      <div className="ut-hero-visual" aria-hidden="true">
-        <div className="ut-hero-orbit ut-hero-orbit-one" />
-        <div className="ut-hero-orbit ut-hero-orbit-two" />
-        <div className="ut-hero-showcase">
-          <div className="ut-showcase-topline">
-            <span className="ut-showcase-mark"><Sparkles size={15} /></span>
-            <span>FIND YOUR NEXT FAVORITE</span>
+const promoSlides = [
+  {
+    src: "/hero/smartwatch-banner.png",
+    alt: "Smartwatch promotion",
+    href: "/category/gadget-entertainment/smartwatches",
+  },
+  {
+    src: "/hero/smarter-banner.png",
+    alt: "Makes you smarter smartwatch promotion",
+    href: "/category/gadget-entertainment",
+  },
+  {
+    src: "/hero/1749033909-headphone_2.jpg",
+    alt: "Headphone promotion",
+    href: "/category/gadget-entertainment/headphones-earbuds",
+  },
+];
+
+export default function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [activePromo, setActivePromo] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+    const promoInterval = window.setInterval(() => {
+      setActivePromo((current) => (current + 1) % promoSlides.length);
+    }, 4200);
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearInterval(promoInterval);
+    };
+  }, []);
+
+  const showPreviousSlide = () => {
+    setActiveSlide((current) =>
+      current === 0 ? heroSlides.length - 1 : current - 1,
+    );
+  };
+
+  const showNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % heroSlides.length);
+  };
+
+  return (
+    <section className="ut-hero ut-hero-banners" aria-label="Featured promotions">
+      <div className="ut-hero-visual" aria-label="Featured promotions">
+        <div className="ut-hero-banner-grid">
+          <div className="ut-hero-slider">
+            <div className="ut-hero-slides">
+              {heroSlides.map((slide, index) => (
+                <Link
+                  key={slide.src}
+                  className={`ut-hero-slide ${index === activeSlide ? "ut-hero-slide-active" : ""}`}
+                  href={slide.href}
+                  aria-hidden={index !== activeSlide}
+                  tabIndex={index === activeSlide ? 0 : -1}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 820px"
+                    priority={index === 0}
+                  />
+                </Link>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="ut-hero-slider-arrow ut-hero-slider-arrow-prev"
+              onClick={showPreviousSlide}
+              aria-label="Previous promotion"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              className="ut-hero-slider-arrow ut-hero-slider-arrow-next"
+              onClick={showNextSlide}
+              aria-label="Next promotion"
+            >
+              <ChevronRight size={20} />
+            </button>
+
           </div>
-          <div className="ut-showcase-devices">
-            <div className="ut-showcase-laptop">
-              <Laptop size={132} strokeWidth={1.1} />
+
+          <div className="ut-hero-side">
+            <div className="ut-hero-promo-slider">
+              <div className="ut-hero-slides">
+                {promoSlides.map((slide, index) => (
+                  <Link
+                    key={slide.src}
+                    className={`ut-hero-slide ${index === activePromo ? "ut-hero-slide-active" : ""}`}
+                    href={slide.href}
+                    aria-hidden={index !== activePromo}
+                    tabIndex={index === activePromo ? 0 : -1}
+                  >
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 420px"
+                    />
+                    <span className="ut-hero-promo-cta">
+                      Shop now
+                      <ArrowRight size={14} />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="ut-showcase-phone">
-              <Smartphone size={70} strokeWidth={1.25} />
+
+            <div className="ut-hero-pets">
+              <Link
+                href="/category/smart-home-office-solution"
+                aria-label="Shop automatic smart pet feeder"
+              >
+                <Image
+                  src="/hero/smart-pet-feeder.png"
+                  alt="Automatic smart pet feeder"
+                  fill
+                  sizes="(max-width: 560px) 50vw, (max-width: 900px) 25vw, 220px"
+                />
+              </Link>
+              <Link
+                href="/category/smart-home-office-solution"
+                aria-label="Shop pet water fountain"
+              >
+                <Image
+                  src="/hero/pet-water-fountain.png"
+                  alt="Wireless pet water fountain"
+                  fill
+                  sizes="(max-width: 560px) 50vw, (max-width: 900px) 25vw, 220px"
+                />
+              </Link>
             </div>
-          </div>
-          <div className="ut-showcase-caption">
-            <div>
-              <span>Curated for you</span>
-              <strong>Everyday essentials</strong>
-            </div>
-            <span className="ut-showcase-arrow"><ArrowRight size={18} /></span>
           </div>
         </div>
-        <div className="ut-hero-float ut-hero-float-a">
-          <span className="ut-hero-float-icon"><Headphones size={22} /></span>
-          <span><strong>Audio</strong><small>Listen your way</small></span>
-        </div>
-        <div className="ut-hero-float ut-hero-float-b">
-          <span className="ut-hero-float-icon"><Smartphone size={21} /></span>
-          <span><strong>Smart living</strong><small>Stay connected</small></span>
-        </div>
-        <Sparkles className="ut-hero-spark ut-hero-spark-a" />
-        <Sparkles className="ut-hero-spark ut-hero-spark-b" />
       </div>
     </section>
   );

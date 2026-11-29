@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100">
+  <g transform="translate(44 12)">
+    <circle cx="16" cy="25" r="7" fill="#f79433"/>
+    <circle cx="35" cy="16" r="7" fill="#eeae42"/>
+    <circle cx="54" cy="25" r="7" fill="#f79433"/>
+    <circle cx="35" cy="36" r="7" fill="#777"/>
+  </g>
+  <text x="110" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="800" fill="#202020">BABSON</text>
+</svg>
