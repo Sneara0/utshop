@@ -3,11 +3,19 @@ export type StoreProduct = {
   name: string;
   category: string;
   priceUsd: number | null;
+  priceBdt: number;
+  priceIsEstimated: boolean;
+  demoOfferPercent: number;
   summary: string;
   description: string;
   images: string[];
   features: string[];
 };
+
+type ProductEntry = Omit<
+  StoreProduct,
+  "demoOfferPercent" | "priceBdt" | "priceIsEstimated"
+>;
 
 const featuredImagePath = (filename: string) =>
   `/Featured%20categories/${filename}`;
@@ -21,7 +29,7 @@ const bestSellingImagePath = (filename: string) =>
 const categoryProductImagePath = (category: string, filename: string) =>
   `/category-products/${category}/${filename}`;
 
-const smartCeilingFan: StoreProduct = {
+const smartCeilingFan: ProductEntry = {
   slug: "smart-ceiling-fan-with-light",
   name: "Smart Ceiling Fan with Light",
   category: "Smart home",
@@ -56,7 +64,7 @@ const smartCeilingFan: StoreProduct = {
   ],
 };
 
-export const popularProducts: StoreProduct[] = [
+const popularProductEntries: ProductEntry[] = [
   {
     slug: "kalobee-gw13-pro-smartwatch",
     name: "Kalobee GW13 Pro Smart Watch",
@@ -141,7 +149,7 @@ export const popularProducts: StoreProduct[] = [
   smartCeilingFan,
 ];
 
-export const newArrivals: StoreProduct[] = [
+const newArrivalEntries: ProductEntry[] = [
   {
     slug: "pultop-laptop-docking-station",
     name: "PULWTOP Laptop Docking Station",
@@ -255,7 +263,7 @@ export const newArrivals: StoreProduct[] = [
   },
 ];
 
-export const bestSellingCatalogProducts: StoreProduct[] = [
+const bestSellingProductEntries: ProductEntry[] = [
   {
     slug: "ihomey-3-in-1-bladeless-tower-fan",
     name: "IHomey 3-in-1 Bladeless Tower Fan",
@@ -367,7 +375,7 @@ export const bestSellingCatalogProducts: StoreProduct[] = [
   },
 ];
 
-const additionalCategoryProducts: StoreProduct[] = [
+const additionalCategoryProducts: ProductEntry[] = [
   {
     slug: "eset-internet-security-single-user",
     name: "ESET Internet Security Single User for 1 Year",
@@ -510,18 +518,93 @@ const additionalCategoryProducts: StoreProduct[] = [
   },
 ];
 
-const productsBySlug = new Map<string, StoreProduct>();
+const productEntriesBySlug = new Map<string, ProductEntry>();
 
 for (const product of [
-  ...popularProducts,
-  ...newArrivals,
-  ...bestSellingCatalogProducts,
+  ...popularProductEntries,
+  ...newArrivalEntries,
+  ...bestSellingProductEntries,
   ...additionalCategoryProducts,
 ]) {
-  productsBySlug.set(product.slug, product);
+  productEntriesBySlug.set(product.slug, product);
 }
 
-export const products = [...productsBySlug.values()];
+const USD_TO_BDT_ESTIMATE = 125.03;
+const estimatedPricesBdt = new Map<string, number>([
+  ["kalobee-gw13-pro-smartwatch", 4500],
+  ["kalobee-sk44-smartwatch", 6500],
+  ["emeet-pixy-ptz-webcam", 22000],
+  ["smart-pet-feeder", 12000],
+  ["ub200t-headset", 4500],
+  ["emeet-pixy-wireless-2", 14500],
+  ["emeet-r2-webcam", 8500],
+  ["bluetooth-smart-glasses", 5500],
+  ["inbertec-noise-cancelling-usb-headset", 8500],
+  ["ihomey-3-in-1-bladeless-tower-fan", 32000],
+  ["dell-emc-poweredge-t440-tower-server", 450000],
+  ["dg08-bone-conduction-headphones", 3500],
+  ["digital-display-mini-handheld-fan", 2200],
+  ["utim-pen-drive", 800],
+  ["utim-desktop-ram", 3500],
+  ["eset-internet-security-single-user", 1500],
+  ["microsoft-office-professional-plus-2021", 5000],
+  ["microsoft-windows-11-professional", 5000],
+  ["microsoft-windows-10-professional", 4000],
+  ["kaspersky-internet-security", 1800],
+  ["eset-internet-security-3-users", 2500],
+  ["kstar-hp930c-3000va", 57000],
+  ["prolink-650va-offline-ups", 6500],
+  ["kstar-memo-iii-6kva", 145000],
+  ["kstar-650va-offline-ups", 6500],
+  ["prolink-1200va-offline-ups", 13500],
+]);
+
+function getEstimatedPriceBdt(product: ProductEntry) {
+  if (product.priceUsd !== null) {
+    return Math.round((product.priceUsd * USD_TO_BDT_ESTIMATE) / 50) * 50;
+  }
+
+  const estimate = estimatedPricesBdt.get(product.slug);
+
+  if (estimate === undefined) {
+    throw new Error(
+      `Product "${product.slug}" is missing its estimated BDT price.`,
+    );
+  }
+
+  return estimate;
+}
+
+export const products: StoreProduct[] = [...productEntriesBySlug.values()].map(
+  (product, index) => ({
+    ...product,
+    priceBdt: getEstimatedPriceBdt(product),
+    priceIsEstimated: true,
+    demoOfferPercent: 8 + index,
+  }),
+);
+
+const productsBySlug = new Map(products.map((product) => [product.slug, product]));
+
+function withDemoOffers(entries: ProductEntry[]): StoreProduct[] {
+  return entries.map((entry) => {
+    const product = productsBySlug.get(entry.slug);
+
+    if (!product) {
+      throw new Error(
+        `Product "${entry.slug}" is missing its demo offer assignment.`,
+      );
+    }
+
+    return product;
+  });
+}
+
+export const popularProducts = withDemoOffers(popularProductEntries);
+export const newArrivals = withDemoOffers(newArrivalEntries);
+export const bestSellingCatalogProducts = withDemoOffers(
+  bestSellingProductEntries,
+);
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug);

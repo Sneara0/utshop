@@ -19,17 +19,17 @@ export default function CategoryBanner({
       href={`/products?category=${category.slug}`}
       style={{ position: "relative" }}
     >
-      <Image
-        alt=""
-        fill
-        sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 600px"
-        src={category.banner}
-      />
       {!category.imageContainsTitle && (
-        <span className="ut-category-showcase-banner-title">
-          {category.name}
-        </span>
+        <Image
+          alt=""
+          fill
+          sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 600px"
+          src={category.banner}
+        />
       )}
+      <span className="ut-category-showcase-banner-title">
+        {category.name}
+      </span>
       {showCta && (
         <span className="ut-category-results-banner-cta">
           Shop collection

@@ -5,6 +5,9 @@ import Link from "next/link";
 import { Heart, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import ProductDetailsLink from "@/components/ProductDetailsLink";
+import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductPrice from "@/components/ProductPrice";
 import { useWishlist } from "@/components/WishlistProvider";
 import type { StoreProduct } from "@/data/products";
 
@@ -19,10 +22,6 @@ export default function NewArrivalProductCard({
   const { items, toggleItem } = useWishlist();
   const [added, setAdded] = useState(false);
   const isWishlisted = items.includes(product.slug);
-  const price =
-    product.priceUsd === null
-      ? "Price on request"
-      : `$${product.priceUsd.toFixed(2)}`;
 
   return (
     <article className="ut-arrival-product-card">
@@ -39,13 +38,21 @@ export default function NewArrivalProductCard({
           />
         </Link>
         <span className="ut-arrival-product-badge">{badgeText}</span>
+        <ProductOfferBadge
+          className="ut-product-offer-badge--arrival"
+          product={product}
+        />
       </div>
       <div className="ut-arrival-product-copy">
         <span>{product.category}</span>
         <h3>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
-        <p className="ut-arrival-product-price">{price}</p>
+        <ProductDetailsLink product={product} />
+        <ProductPrice
+          className="ut-arrival-product-price"
+          product={product}
+        />
         <div className="ut-arrival-product-actions">
           <button
             className="ut-arrival-add-button"

@@ -3,9 +3,9 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CatalogProductCard from "@/components/CatalogProductCard";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import ProductGallery from "@/components/ProductGallery";
+import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductPrice from "@/components/ProductPrice";
 import { getProductBySlug, products } from "@/data/products";
 
 type ProductPageProps = {
@@ -49,7 +49,6 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <Navbar />
       <main className="ut-product-page">
         <nav className="ut-product-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -65,6 +64,14 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
             <span className="ut-product-category">{product.category}</span>
             <h1>{product.name}</h1>
             <p className="ut-product-summary">{product.description}</p>
+            <ProductPrice
+              className="ut-product-detail-price"
+              product={product}
+            />
+            <ProductOfferBadge
+              className="ut-product-offer-badge--detail"
+              product={product}
+            />
             <h2>Product highlights</h2>
             <ul>
               {product.features.map((feature) => (
@@ -106,7 +113,6 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
           </section>
         )}
       </main>
-      <Footer />
     </>
   );
 }

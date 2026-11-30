@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
+import ProductPrice from "@/components/ProductPrice";
 import { getProductBySlug } from "@/data/products";
 
 export default function CartContents() {
@@ -59,6 +60,10 @@ export default function CartContents() {
                   <Link href={`/products/${product.slug}`}>{product.name}</Link>
                 </h2>
                 <p>{product.summary}</p>
+                <ProductPrice
+                  className="ut-shopping-cart-price"
+                  product={product}
+                />
               </div>
               <div className="ut-shopping-cart-controls">
                 <div

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import CartContents from "@/components/CartContents";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Shopping cart | Utshop",
@@ -10,10 +8,6 @@ export const metadata: Metadata = {
 
 export default function CartPage() {
   return (
-    <>
-      <Navbar />
-      <CartContents />
-      <Footer />
-    </>
+    <CartContents />
   );
 }

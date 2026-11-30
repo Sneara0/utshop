@@ -5,8 +5,6 @@ import { Suspense } from "react";
 import CatalogProductCard from "@/components/CatalogProductCard";
 import CategoryBanner from "@/components/CategoryBanner";
 import CategoryProductCard from "@/components/CategoryProductCard";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import { categoryProductGroups } from "@/data/categoryProductGroups";
 import { getCategorySlug, getProductBySlug, products } from "@/data/products";
 
@@ -22,11 +20,9 @@ type ProductsPageProps = {
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
     <>
-      <Navbar />
       <Suspense fallback={<ProductsFallback />}>
         <ProductsContent searchParams={searchParams} />
       </Suspense>
-      <Footer />
     </>
   );
 }
@@ -59,72 +55,109 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
     : undefined;
 
   return (
-    <main
-      className={`ut-catalog-page${selectedGroup ? " ut-category-results-page" : ""}`}
-    >
-      <div
-        className={`ut-catalog-heading${selectedGroup ? " ut-category-results-heading" : ""}`}
-      >
-        <div>
-          {selectedGroup ? (
-            <span className="ut-featured-eyebrow">Explore the store</span>
-          ) : (
-            <>
-              <Link href="/" className="ut-catalog-breadcrumb">
-                Home <ArrowRight size={14} /> Products
-              </Link>
-              <span className="ut-featured-eyebrow">Explore the collection</span>
-            </>
-          )}
-          <h1>{selectedGroup ? "Shop by Category" : categoryName ?? "Products"}</h1>
-          {!selectedGroup && (
-            <p>Browse our gadgets, smart home picks, and everyday tech.</p>
-          )}
-        </div>
-        {selectedGroup && (
-          <Link className="ut-category-results-view-all" href="/products">
-            View all products
-            <ArrowRight aria-hidden="true" size={16} />
+    <main className="ut-catalog-page">
+      <div className="ut-catalog-heading">
+        {!selectedGroup && (
+          <Link href="/" className="ut-catalog-breadcrumb">
+            Home <ArrowRight size={14} /> Products
           </Link>
         )}
+        <div className="ut-catalog-heading-content">
+          <div>
+            <span className="ut-featured-eyebrow">Explore the collection</span>
+            <h1>{categoryName ?? "Products"}</h1>
+            {!selectedGroup && (
+              <p>Browse our gadgets, smart home picks, and everyday tech.</p>
+            )}
+          </div>
+          {selectedGroup && (
+            <Link className="ut-category-results-view-all" href="/products">
+              View all products
+              <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          )}
+        </div>
       </div>
-      {selectedGroup ? (
-        <>
-          <div className="ut-category-results-layout">
-            <CategoryBanner
-              category={selectedGroup}
-              className="ut-category-results-banner"
-              showCta
-            />
-            <div className="ut-category-results-grid">
-              {filteredProducts.slice(0, 4).map((product) => (
-                <CategoryProductCard key={product.slug} product={product} />
+      <div className="ut-catalog-layout">
+        <aside className="ut-catalog-sidebar">
+          <div className="ut-catalog-sidebar-heading">
+            <span className="ut-featured-eyebrow">Browse</span>
+            <h2>Categories</h2>
+          </div>
+          <nav aria-label="Filter products by category" className="ut-catalog-filter-list">
+            <Link
+              aria-current={!selectedCategory ? "page" : undefined}
+              className={`ut-catalog-filter-link${!selectedCategory ? " ut-catalog-filter-link-active" : ""}`}
+              href="/products"
+            >
+              <span>All products</span>
+              <span className="ut-catalog-filter-count">{products.length}</span>
+            </Link>
+            {categoryProductGroups.map((group) => {
+              const isSelected = selectedCategory === group.slug;
+
+              return (
+                <Link
+                  aria-current={isSelected ? "page" : undefined}
+                  className={`ut-catalog-filter-link${isSelected ? " ut-catalog-filter-link-active" : ""}`}
+                  href={`/products?category=${group.slug}`}
+                  key={group.slug}
+                >
+                  <span>{group.name}</span>
+                  <span className="ut-catalog-filter-count">
+                    {group.productSlugs.length}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </aside>
+        <section aria-label="Product results" className="ut-catalog-content">
+          <div className="ut-catalog-results-toolbar">
+            <span>
+              Showing <strong>{filteredProducts.length}</strong>{" "}
+              {filteredProducts.length === 1 ? "product" : "products"}
+            </span>
+          </div>
+          {selectedGroup ? (
+            <>
+              <div className="ut-category-results-layout">
+                <CategoryBanner
+                  category={selectedGroup}
+                  className="ut-category-results-banner"
+                  showCta
+                />
+                <div className="ut-category-results-grid">
+                  {filteredProducts.slice(0, 4).map((product) => (
+                    <CategoryProductCard key={product.slug} product={product} />
+                  ))}
+                </div>
+              </div>
+              {filteredProducts.length > 4 && (
+                <section className="ut-category-more">
+                  <h2>More in {selectedGroup.name}</h2>
+                  <div className="ut-catalog-grid">
+                    {filteredProducts.slice(4).map((product) => (
+                      <CatalogProductCard key={product.slug} product={product} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          ) : filteredProducts.length > 0 ? (
+            <div className="ut-catalog-grid">
+              {filteredProducts.map((product) => (
+                <CatalogProductCard key={product.slug} product={product} />
               ))}
             </div>
-          </div>
-          {filteredProducts.length > 4 && (
-            <section className="ut-category-more">
-              <h2>More in {selectedGroup.name}</h2>
-              <div className="ut-catalog-grid">
-                {filteredProducts.slice(4).map((product) => (
-                  <CatalogProductCard key={product.slug} product={product} />
-                ))}
-              </div>
-            </section>
+          ) : (
+            <div className="ut-catalog-empty">
+              <p>No products were found in this category.</p>
+              <Link href="/products">View all products</Link>
+            </div>
           )}
-        </>
-      ) : filteredProducts.length > 0 ? (
-        <div className="ut-catalog-grid">
-          {filteredProducts.map((product) => (
-            <CatalogProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-      ) : (
-        <div className="ut-catalog-empty">
-          <p>No products were found in this category.</p>
-          <Link href="/products">View all products</Link>
-        </div>
-      )}
+        </section>
+      </div>
     </main>
   );
 }

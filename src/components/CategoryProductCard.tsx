@@ -5,6 +5,9 @@ import Link from "next/link";
 import { Check, Heart, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import ProductDetailsLink from "@/components/ProductDetailsLink";
+import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductPrice from "@/components/ProductPrice";
 import { useWishlist } from "@/components/WishlistProvider";
 import type { StoreProduct } from "@/data/products";
 
@@ -17,10 +20,6 @@ export default function CategoryProductCard({
   const { items, toggleItem } = useWishlist();
   const [added, setAdded] = useState(false);
   const isWishlisted = items.includes(product.slug);
-  const price =
-    product.priceUsd === null
-      ? "Price on request"
-      : `$${product.priceUsd.toFixed(2)}`;
 
   return (
     <article className="ut-category-product-card">
@@ -38,6 +37,7 @@ export default function CategoryProductCard({
             src={product.images[0]}
           />
         </Link>
+        <ProductOfferBadge product={product} />
         <button
           aria-label={`${isWishlisted ? "Remove" : "Add"} ${product.name} ${isWishlisted ? "from" : "to"} wishlist`}
           aria-pressed={isWishlisted}
@@ -56,8 +56,12 @@ export default function CategoryProductCard({
         <h3>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
+        <ProductDetailsLink product={product} />
         <div className="ut-category-product-actions">
-          <span className="ut-category-product-price">{price}</span>
+          <ProductPrice
+            className="ut-category-product-price"
+            product={product}
+          />
           <button
             aria-label={
               added

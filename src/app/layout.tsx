@@ -5,6 +5,8 @@ import { WishlistProvider } from "@/components/WishlistProvider";
 import GsapProvider from "@/components/shared/GsapProvider";
 import SmoothScrollProvider from "@/components/shared/SmoothScrollProvider";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CartProvider>
           <WishlistProvider>
             <GsapProvider>
-              <SmoothScrollProvider>{children}</SmoothScrollProvider>
+              <SmoothScrollProvider>
+                <Navbar/>
+                {children}
+                <Footer/>
+                </SmoothScrollProvider>
             </GsapProvider>
           </WishlistProvider>
         </CartProvider>

@@ -5,6 +5,9 @@ import Link from "next/link";
 import { Check, Heart, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import ProductDetailsLink from "@/components/ProductDetailsLink";
+import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductPrice from "@/components/ProductPrice";
 import { useWishlist } from "@/components/WishlistProvider";
 import type { StoreProduct } from "@/data/products";
 
@@ -21,10 +24,6 @@ export default function BestSellingProductCard({
   const { items, toggleItem } = useWishlist();
   const [added, setAdded] = useState(false);
   const isWishlisted = items.includes(product.slug);
-  const price =
-    product.priceUsd === null
-      ? "Price on request"
-      : `$${product.priceUsd.toFixed(2)}`;
 
   return (
     <article className="ut-best-selling-card">
@@ -53,6 +52,10 @@ export default function BestSellingProductCard({
           </span>
         )}
         <span className="ut-best-selling-badge">Best seller</span>
+        <ProductOfferBadge
+          className="ut-product-offer-badge--best-selling"
+          product={product}
+        />
         <button
           className={`ut-best-selling-wishlist-button${isWishlisted ? " ut-best-selling-wishlist-active" : ""}`}
           type="button"
@@ -72,9 +75,13 @@ export default function BestSellingProductCard({
         <h3>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
+        <ProductDetailsLink product={product} />
         <div className="ut-best-selling-actions">
           <div className="ut-best-selling-product-info">
-            <span className="ut-best-selling-price">{price}</span>
+            <ProductPrice
+              className="ut-best-selling-price"
+              product={product}
+            />
             <span
               className={`ut-best-selling-stock${inStock ? " ut-best-selling-stock-in" : " ut-best-selling-stock-out"}`}
             >

@@ -1,7 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 const brands = [
   {
@@ -41,7 +40,7 @@ export default function AuthorizedBrands() {
             src={brand.logo}
             alt={`${brand.name} logo`}
             fill
-            sizes="(max-width: 600px) 112px, (max-width: 1100px) 150px, 180px"
+            sizes="(max-width: 600px) 148px, (max-width: 900px) 180px, 210px"
           />
         </div>
         <span className="ut-authorized-brand-name">{brand.name}</span>
@@ -50,15 +49,34 @@ export default function AuthorizedBrands() {
 
   return (
     <section
-      className="ut-authorized-brands"
-      aria-label="Authorized brands"
+      className="ut-popular ut-authorized-brands"
+      aria-labelledby="ut-authorized-brands-title"
     >
-      <div className="ut-authorized-brands-track" aria-label="Authorized brands carousel">
-        <div className="ut-authorized-brands-group">
-          {renderBrands()}
+      <div className="ut-popular-heading">
+        <div>
+          <span className="ut-popular-eyebrow">Authorized partners</span>
+          <h2 id="ut-authorized-brands-title">Trusted brands</h2>
+          <p>Shop original products from the brands we proudly support.</p>
         </div>
-        <div aria-hidden="true" className="ut-authorized-brands-group">
-          {renderBrands(true)}
+        <Link className="ut-popular-view-all" href="/products">
+          View all products
+          <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+
+      <div
+        className="ut-authorized-brands-carousel"
+        role="region"
+        aria-label="Authorized brands carousel"
+      >
+        <div className="ut-authorized-brands-track">
+          <div className="ut-authorized-brands-group">{renderBrands()}</div>
+          <div
+            aria-hidden="true"
+            className="ut-authorized-brands-group"
+          >
+            {renderBrands(true)}
+          </div>
         </div>
       </div>
     </section>

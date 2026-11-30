@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductPrice from "@/components/ProductPrice";
 import type { StoreProduct } from "@/data/products";
 
 const VISIBLE_OPTIONS = 3;
@@ -65,6 +67,10 @@ export default function CatalogProductCard({
             />
           </div>
         </Link>
+        <ProductOfferBadge
+          className="ut-product-offer-badge--catalog"
+          product={product}
+        />
         <span className="ut-catalog-card-category">{product.category}</span>
       </div>
       <div className="ut-catalog-card-copy">
@@ -72,6 +78,10 @@ export default function CatalogProductCard({
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
         <p>{product.summary}</p>
+        <ProductPrice
+          className="ut-catalog-product-price"
+          product={product}
+        />
         {product.images.length > 1 && (
           <div className="ut-card-options">
             {visibleImages.map((_, index) => renderOption(index))}

@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import WishlistContents from "@/components/WishlistContents";
 
 export const metadata: Metadata = {
@@ -9,11 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function WishlistPage() {
-  return (
-    <>
-      <Navbar />
-      <WishlistContents />
-      <Footer />
-    </>
-  );
+  return <WishlistContents />;
 }
