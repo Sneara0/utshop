@@ -23,25 +23,27 @@ export default function ProductGallery({
           sizes="(max-width: 820px) 100vw, 55vw"
         />
       </div>
-      <div className="ut-product-gallery-thumbnails" aria-label="Product images">
-        {images.map((image, index) => (
-          <button
-            type="button"
-            className={index === activeImage ? "ut-product-thumbnail-active" : ""}
-            key={image}
-            onClick={() => setActiveImage(index)}
-            aria-label={`Show product image ${index + 1}`}
-            aria-pressed={index === activeImage}
-          >
-            <Image
-              src={image}
-              alt=""
-              fill
-              sizes="88px"
-            />
-          </button>
-        ))}
-      </div>
+      {images.length > 1 && (
+        <div
+          className="ut-product-gallery-thumbnails"
+          aria-label="Product images"
+        >
+          {images.map((image, index) => (
+            <button
+              type="button"
+              className={
+                index === activeImage ? "ut-product-thumbnail-active" : ""
+              }
+              key={image}
+              onClick={() => setActiveImage(index)}
+              aria-label={`Show product image ${index + 1}`}
+              aria-pressed={index === activeImage}
+            >
+              <Image src={image} alt="" fill sizes="88px" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

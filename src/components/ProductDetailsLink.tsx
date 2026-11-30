@@ -1,19 +1,176 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import Image from "next/image";
+import { ArrowRight, Eye, X } from "lucide-react";
 import Link from "next/link";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import ProductPrice from "@/components/ProductPrice";
 import type { StoreProduct } from "@/data/products";
 
 export default function ProductDetailsLink({
   product,
+  className = "ut-product-details-link",
 }: {
   product: StoreProduct;
+  className?: string;
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const suppressHoverRef = useRef(false);
+  const titleId = useId();
+  const details =
+    product.specifications.length > 0
+      ? product.specifications
+          .slice(0, 4)
+          .map(({ label, value }) => `${label}: ${value}`)
+      : product.features.slice(0, 4);
+
+  const closeDialog = useCallback(() => {
+    suppressHoverRef.current = true;
+    window.setTimeout(() => {
+      suppressHoverRef.current = false;
+    }, 500);
+    dialogRef.current?.close();
+    setIsOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!isOpen || !dialog) {
+      return;
+    }
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDialog();
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [closeDialog, isOpen]);
+
   return (
-    <Link
-      className="ut-product-details-link"
-      href={`/products/${product.slug}`}
-    >
-      View details
-      <ArrowRight aria-hidden="true" size={14} />
-    </Link>
+    <>
+      <button
+        aria-label={`View ${product.name} details`}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
+        className={className}
+        onClick={() => setIsOpen(true)}
+        onMouseEnter={() => {
+          if (!suppressHoverRef.current) {
+            setIsOpen(true);
+          }
+        }}
+        type="button"
+      >
+        <Eye aria-hidden="true" size={20} />
+      </button>
+      {isOpen && (
+        <dialog
+          aria-labelledby={titleId}
+          className="ut-product-quick-view"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeDialog();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeDialog();
+            }
+          }}
+          onClose={() => setIsOpen(false)}
+          ref={dialogRef}
+        >
+          <div className="ut-product-quick-view-panel">
+            <button
+              aria-label="Close product preview"
+              className="ut-product-quick-view-close"
+              onClick={closeDialog}
+              type="button"
+            >
+              <X aria-hidden="true" size={19} />
+            </button>
+            <div className="ut-product-quick-view-grid">
+              <div className="ut-product-quick-view-gallery">
+                <div className="ut-product-quick-view-image">
+                  <Image
+                    alt={`${product.name} image ${selectedImage + 1}`}
+                    fill
+                    sizes="(max-width: 640px) 85vw, 360px"
+                    src={product.images[selectedImage]}
+                  />
+                </div>
+                {product.images.length > 1 && (
+                  <div
+                    aria-label="Product images"
+                    className="ut-product-quick-view-thumbnails"
+                    role="group"
+                  >
+                    {product.images.map((image, index) => (
+                      <button
+                        aria-label={`Show product image ${index + 1}`}
+                        aria-pressed={selectedImage === index}
+                        className={
+                          selectedImage === index
+                            ? "ut-product-quick-view-thumbnail ut-product-quick-view-thumbnail-active"
+                            : "ut-product-quick-view-thumbnail"
+                        }
+                        key={`${image}-${index}`}
+                        onClick={() => setSelectedImage(index)}
+                        type="button"
+                      >
+                        <Image alt="" fill sizes="56px" src={image} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="ut-product-quick-view-copy">
+                <div className="ut-product-quick-view-labels">
+                  <span>{product.category}</span>
+                  {product.brand !== "Other" && <span>{product.brand}</span>}
+                </div>
+                <h2 id={titleId}>{product.name}</h2>
+                <ProductPrice
+                  className="ut-product-quick-view-price"
+                  product={product}
+                />
+                <p>{product.summary}</p>
+                <h3>
+                  {product.specifications.length > 0
+                    ? "Key specifications"
+                    : "Key features"}
+                </h3>
+                <ul>
+                  {details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+                <Link
+                  className="ut-product-quick-view-link"
+                  href={`/products/${product.slug}`}
+                  onClick={closeDialog}
+                >
+                  Open product page
+                  <ArrowRight aria-hidden="true" size={16} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      )}
+    </>
   );
 }

@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShoppingCart } from "lucide-react";
+import { ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import ProductOfferBadge from "@/components/ProductOfferBadge";
+import ProductDetailsLink from "@/components/ProductDetailsLink";
 import ProductPrice from "@/components/ProductPrice";
 import type { StoreProduct } from "@/data/products";
 
@@ -82,6 +83,11 @@ export default function CatalogProductCard({
           className="ut-catalog-product-price"
           product={product}
         />
+        <div className="ut-catalog-rating">
+          <Star aria-hidden="true" fill="currentColor" size={13} />
+          <span>{product.sampleRating.toFixed(1)}</span>
+          <span className="ut-catalog-rating-label">Sample rating</span>
+        </div>
         {product.images.length > 1 && (
           <div className="ut-card-options">
             {visibleImages.map((_, index) => renderOption(index))}
@@ -114,13 +120,10 @@ export default function CatalogProductCard({
           </div>
         )}
         <div className="ut-catalog-card-actions">
-          <Link
+          <ProductDetailsLink
             className="ut-catalog-card-details"
-            href={`/products/${product.slug}`}
-          >
-            View details
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+            product={product}
+          />
           <button
             className="ut-catalog-card-add"
             type="button"

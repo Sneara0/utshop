@@ -1,21 +1,180 @@
 export type StoreProduct = {
   slug: string;
   name: string;
+  brand: string;
   category: string;
+  specifications: ProductSpecification[];
+  specificationSourceUrl?: string;
   priceUsd: number | null;
   priceBdt: number;
   priceIsEstimated: boolean;
   demoOfferPercent: number;
+  sampleRating: number;
   summary: string;
   description: string;
   images: string[];
   features: string[];
 };
 
+export type ProductSpecification = {
+  label: string;
+  value: string;
+};
+
 type ProductEntry = Omit<
   StoreProduct,
-  "demoOfferPercent" | "priceBdt" | "priceIsEstimated"
+  | "brand"
+  | "demoOfferPercent"
+  | "priceBdt"
+  | "priceIsEstimated"
+  | "sampleRating"
+  | "specificationSourceUrl"
+  | "specifications"
 >;
+
+type VerifiedProductDetails = {
+  description: string;
+  features: string[];
+  sourceUrl: string;
+  specifications: ProductSpecification[];
+};
+
+const VERIFIED_PRODUCT_DETAILS: Partial<
+  Record<string, VerifiedProductDetails>
+> = {
+  "emeet-pixy-ptz-webcam": {
+    description:
+      "A dual-camera PTZ webcam for streaming and content creation. Its Sony image sensor captures UHD 4K video, while AI-assisted autofocus, subject tracking, and gesture controls help keep the presenter in frame.",
+    features: [
+      "Dual-camera AI-assisted PTZ design",
+      "UHD 4K video at up to 30 fps; 1080p at up to 60 fps",
+      "1/2.55-inch Sony image sensor",
+      "AI autofocus with a stated 0.2-second focus speed",
+      "AI auto-tracking and gesture control",
+      "Three-microphone array with three audio modes",
+    ],
+    sourceUrl: "https://emeet.com/products/emeet-pixy",
+    specifications: [
+      { label: "Camera", value: "Dual-camera AI PTZ" },
+      { label: "Image sensor", value: "1/2.55-inch Sony sensor" },
+      { label: "Maximum video", value: "UHD 4K at 30 fps" },
+      { label: "Additional video mode", value: "1080p at 60 fps" },
+      { label: "Autofocus", value: "AI-assisted; stated 0.2-second focus speed" },
+      { label: "Audio", value: "Three-microphone array; three audio modes" },
+      { label: "AI features", value: "Auto-tracking and gesture control" },
+    ],
+  },
+  "emeet-smartcam-s600l": {
+    description:
+      "A 4K streaming webcam with an integrated ring light, 1/2-inch CMOS sensor, and PDAF autofocus. It supports 4K at 30 fps and 1080p at 60 fps, with a 73-degree field of view and two built-in microphones.",
+    features: [
+      "1/2-inch CMOS sensor",
+      "4K at 30 fps and 1080p at 60 fps",
+      "73-degree field of view and PDAF autofocus",
+      "Built-in ring light with cool, warm, and mixed modes",
+      "Two built-in microphones and privacy shutter",
+      "USB-C connection; plug-and-play operation",
+    ],
+    sourceUrl: "https://emeet.com/products/emeet-smartcam-s600l",
+    specifications: [
+      { label: "Image sensor", value: "1/2-inch CMOS" },
+      { label: "Maximum video", value: "3840 x 2160 at 30 fps" },
+      { label: "Additional video mode", value: "1920 x 1080 at 60 fps" },
+      { label: "Field of view", value: "73 degrees" },
+      { label: "Focus", value: "PDAF autofocus" },
+      { label: "Microphones", value: "Two built-in microphones" },
+      {
+        label: "Ring light",
+        value: "Built-in; 2700K warm, 4000K mixed, and 6500K cool",
+      },
+      { label: "Connection", value: "USB-C cable" },
+      { label: "Privacy", value: "Built-in privacy shutter" },
+      {
+        label: "Compatibility",
+        value: "Windows 10 or later (64-bit), macOS 10.14 or later",
+      },
+    ],
+  },
+  "emeet-officecore-m0-plus": {
+    description:
+      "A portable USB-C and Bluetooth conference speakerphone for small meetings. It combines a four-microphone array, 360-degree voice pickup, full-duplex audio, and noise and echo reduction; compatible EMEET devices can be daisy-chained for larger rooms.",
+    features: [
+      "Four omnidirectional microphones with 360-degree pickup",
+      "Voice pickup range up to 9.8 ft",
+      "VoiceIA 4.2 noise cancellation, voice enhancement, and full duplex",
+      "3 W speaker",
+      "USB-C and Bluetooth connections",
+      "2600 mAh battery; daisy-chain support for meetings up to 16 people",
+    ],
+    sourceUrl: "https://emeet.com/products/speakerphone-m0-plus",
+    specifications: [
+      { label: "Microphone array", value: "Four omnidirectional digital MEMS microphones" },
+      { label: "Voice pickup", value: "360 degrees; up to 9.8 ft" },
+      { label: "Audio features", value: "VoiceIA 4.2, noise cancellation, voice enhancement, full duplex" },
+      { label: "Speaker", value: "3 W; 20 Hz-20 kHz frequency response" },
+      { label: "Connections", value: "USB-C and Bluetooth" },
+      { label: "Bluetooth range", value: "Up to 10 m (33 ft)" },
+      { label: "Battery", value: "2600 mAh lithium-ion" },
+      { label: "Meeting capacity", value: "Up to 8 people per unit; daisy-chain for up to 16" },
+      { label: "Dimensions", value: "116 x 116 x 40 mm" },
+      { label: "Weight", value: "250 g" },
+    ],
+  },
+  "emeet-geniuscall-hs50": {
+    description:
+      "A lightweight wired on-ear headset for calls, with a noise-cancelling boom microphone, inline controls, and USB-A or USB-C connectivity. The microphone boom rotates 270 degrees and the headset weighs 126 g.",
+    features: [
+      "On-ear wired headset with one microphone",
+      "Environmental noise-cancelling microphone",
+      "270-degree rotatable microphone boom",
+      "USB-A and USB-C connectivity",
+      "Inline volume and mute controls",
+      "126 g; compatible with Windows, macOS, iPad, and smartphones",
+    ],
+    sourceUrl: "https://emeet.com/products/headset-hs50",
+    specifications: [
+      { label: "Type", value: "Wired on-ear headset" },
+      { label: "Microphone", value: "One noise-cancelling microphone" },
+      { label: "Microphone boom", value: "270-degree rotation" },
+      { label: "Connections", value: "USB-A and USB-C" },
+      { label: "Controls", value: "Inline volume, microphone mute, and speaker mute" },
+      { label: "Weight", value: "126 g" },
+      { label: "Compatibility", value: "Windows, macOS, iPad, and smartphones" },
+    ],
+  },
+};
+
+const BRAND_PREFIXES = [
+  "Microsoft",
+  "Kaspersky",
+  "Inbertec",
+  "PULWTOP",
+  "KSTAR",
+  "Kalobee",
+  "Prolink",
+  "EMEET",
+  "ESET",
+  "IHomey",
+  "UTIM",
+  "Tuya",
+  "DG08",
+  "Dell EMC",
+];
+
+const SAMPLE_RATINGS = [
+  4.5, 4.2, 4.8, 4.1, 4.6, 3.9, 4.7, 4.3, 4.9, 4.4, 4.0, 3.8,
+] as const;
+
+function getProductBrand(name: string) {
+  const normalizedName = name.toLowerCase();
+
+  return (
+    BRAND_PREFIXES.find((brand) =>
+      normalizedName.startsWith(brand.toLowerCase()),
+    ) ??
+    "Other"
+  );
+}
 
 const featuredImagePath = (filename: string) =>
   `/Featured%20categories/${filename}`;
@@ -576,12 +735,22 @@ function getEstimatedPriceBdt(product: ProductEntry) {
 }
 
 export const products: StoreProduct[] = [...productEntriesBySlug.values()].map(
-  (product, index) => ({
-    ...product,
-    priceBdt: getEstimatedPriceBdt(product),
-    priceIsEstimated: true,
-    demoOfferPercent: 8 + index,
-  }),
+  (product, index) => {
+    const verifiedDetails = VERIFIED_PRODUCT_DETAILS[product.slug];
+
+    return {
+      ...product,
+      brand: getProductBrand(product.name),
+      description: verifiedDetails?.description ?? product.description,
+      features: verifiedDetails?.features ?? product.features,
+      priceBdt: getEstimatedPriceBdt(product),
+      priceIsEstimated: true,
+      demoOfferPercent: 8 + index,
+      sampleRating: SAMPLE_RATINGS[index % SAMPLE_RATINGS.length],
+      specifications: verifiedDetails?.specifications ?? [],
+      specificationSourceUrl: verifiedDetails?.sourceUrl,
+    };
+  },
 );
 
 const productsBySlug = new Map(products.map((product) => [product.slug, product]));

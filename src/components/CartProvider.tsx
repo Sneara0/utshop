@@ -19,7 +19,7 @@ export type CartItem = {
 type CartContextValue = {
   items: CartItem[];
   itemCount: number;
-  addItem: (slug: string) => void;
+  addItem: (slug: string, quantity?: number) => void;
   updateQuantity: (slug: string, quantity: number) => void;
   removeItem: (slug: string) => void;
 };
@@ -128,14 +128,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     getServerCartSnapshot,
   );
 
-  const addItem = useCallback((slug: string) => {
+  const addItem = useCallback((slug: string, quantity = 1) => {
+    if (!Number.isSafeInteger(quantity) || quantity < 1) {
+      throw new RangeError("Cart item quantity must be a positive integer.");
+    }
+
     const currentItems = getCartSnapshot();
     const existingItem = currentItems.find((item) => item.slug === slug);
     const nextItems = existingItem
       ? currentItems.map((item) =>
-          item.slug === slug ? { ...item, quantity: item.quantity + 1 } : item,
+          item.slug === slug
+            ? { ...item, quantity: item.quantity + quantity }
+            : item,
         )
-      : [...currentItems, { slug, quantity: 1 }];
+      : [...currentItems, { slug, quantity }];
 
     saveCartItems(nextItems);
   }, []);

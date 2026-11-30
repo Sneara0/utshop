@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Heart, ShoppingCart } from "lucide-react";
+import { Check, Heart, ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import ProductDetailsLink from "@/components/ProductDetailsLink";
@@ -13,8 +13,10 @@ import type { StoreProduct } from "@/data/products";
 
 export default function CategoryProductCard({
   product,
+  showSampleRating = false,
 }: {
   product: StoreProduct;
+  showSampleRating?: boolean;
 }) {
   const { addItem } = useCart();
   const { items, toggleItem } = useWishlist();
@@ -57,6 +59,13 @@ export default function CategoryProductCard({
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
         <ProductDetailsLink product={product} />
+        {showSampleRating && (
+          <div className="ut-catalog-rating ut-category-product-rating">
+            <Star aria-hidden="true" fill="currentColor" size={13} />
+            <span>{product.sampleRating.toFixed(1)}</span>
+            <span className="ut-catalog-rating-label">Sample rating</span>
+          </div>
+        )}
         <div className="ut-category-product-actions">
           <ProductPrice
             className="ut-category-product-price"

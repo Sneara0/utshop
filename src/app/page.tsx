@@ -6,6 +6,7 @@ import PopularProducts from "@/components/PopularProducts";
 import NewArrivals from "@/components/NewArrivals";
 import FeaturedCategories from "@/components/FeaturedCategories";
 import AuthorizedBrands from "@/components/AuthorizedBrands";
+import ProductPaymentChannels from "@/components/ProductPaymentChannels";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <CategoryProductShowcase />
         <PopularProducts />
         <AuthorizedBrands />
+        <ProductPaymentChannels />
       </main>
      
     </>

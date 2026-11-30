@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CatalogProductCard from "@/components/CatalogProductCard";
+import ProductDetailActions from "@/components/ProductDetailActions";
 import ProductGallery from "@/components/ProductGallery";
+import ProductInformationTabs from "@/components/ProductInformationTabs";
 import ProductOfferBadge from "@/components/ProductOfferBadge";
 import ProductPrice from "@/components/ProductPrice";
 import { getProductBySlug, products } from "@/data/products";
@@ -59,37 +61,87 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
         </nav>
 
         <section className="ut-product-detail">
-          <ProductGallery images={product.images} productName={product.name} />
+          <div className="ut-product-gallery-panel">
+            <ProductGallery images={product.images} productName={product.name} />
+          </div>
           <div className="ut-product-detail-copy">
-            <span className="ut-product-category">{product.category}</span>
             <h1>{product.name}</h1>
-            <p className="ut-product-summary">{product.description}</p>
-            <ProductPrice
-              className="ut-product-detail-price"
-              product={product}
-            />
-            <ProductOfferBadge
-              className="ut-product-offer-badge--detail"
-              product={product}
-            />
-            <h2>Product highlights</h2>
-            <ul>
-              {product.features.map((feature) => (
-                <li key={feature}>
-                  <Check size={17} aria-hidden="true" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="ut-product-gallery-hint">
-              Select a thumbnail to view more product images.
-            </p>
-            <Link className="ut-product-back" href="/products">
-              <ArrowLeft size={16} />
-              Back to products
-            </Link>
+            <p className="ut-product-summary">{product.summary}</p>
+            <div className="ut-product-detail-meta">
+              <span
+                aria-label={`${product.sampleRating.toFixed(1)} sample rating`}
+                className="ut-product-sample-rating"
+              >
+                <span aria-hidden="true" className="ut-product-rating-stars">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star fill="currentColor" key={index} size={16} />
+                  ))}
+                </span>
+                <strong>{product.sampleRating.toFixed(1)}</strong>
+                <span>Sample rating</span>
+              </span>
+              <span className="ut-product-category-badge">
+                {product.category}
+              </span>
+              {product.brand !== "Other" && (
+                <span className="ut-product-brand-badge">{product.brand}</span>
+              )}
+            </div>
+            <div className="ut-product-price-row">
+              <ProductPrice
+                className="ut-product-detail-price"
+                product={product}
+              />
+              <ProductOfferBadge
+                className="ut-product-offer-badge--detail"
+                product={product}
+              />
+            </div>
+            <div className="ut-product-detail-divider" />
+            <section
+              aria-labelledby="ut-product-highlights-title"
+              className="ut-product-highlights"
+            >
+              <h2 id="ut-product-highlights-title">
+                {product.specifications.length > 0
+                  ? "Key specifications"
+                  : "Key features"}
+              </h2>
+              {product.specifications.length > 0 ? (
+                <ul className="ut-product-key-specs">
+                  {product.specifications.slice(0, 5).map((specification) => (
+                    <li key={specification.label}>
+                      <strong>{specification.label}:</strong>{" "}
+                      {specification.value}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul>
+                  {product.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              )}
+              {product.specifications.length > 5 && (
+                <Link
+                  className="ut-product-view-specifications"
+                  href="#ut-product-information"
+                >
+                  View full specifications <ArrowRight aria-hidden="true" size={14} />
+                </Link>
+              )}
+            </section>
+            <div className="ut-product-purchase-panel">
+              <ProductDetailActions
+                productName={product.name}
+                productSlug={product.slug}
+              />
+            </div>
           </div>
         </section>
+
+        <ProductInformationTabs product={product} />
 
         {relatedProducts.length > 0 && (
           <section className="ut-related-products" aria-labelledby="ut-related-title">
@@ -102,7 +154,7 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
                 All products <ArrowRight size={16} />
               </Link>
             </div>
-            <div className="ut-catalog-grid">
+            <div className="ut-catalog-grid ut-related-product-grid">
               {relatedProducts.map((relatedProduct) => (
                 <CatalogProductCard
                   key={relatedProduct.slug}
@@ -112,6 +164,7 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
             </div>
           </section>
         )}
+
       </main>
     </>
   );
