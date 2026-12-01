@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import ProductOfferBadge from "@/components/ProductOfferBadge";
 import ProductDetailsLink from "@/components/ProductDetailsLink";
 import ProductPrice from "@/components/ProductPrice";
+import WishlistButton from "@/components/WishlistButton";
 import type { StoreProduct } from "@/data/products";
 
 const VISIBLE_OPTIONS = 3;
@@ -27,6 +28,13 @@ export default function CatalogProductCard({
 
   function selectImage(index: number) {
     setSelectedImage(index);
+    setShowMoreOptions(false);
+  }
+
+  function changeImage(direction: -1 | 1) {
+    setSelectedImage((currentImage) =>
+      (currentImage + direction + product.images.length) % product.images.length,
+    );
     setShowMoreOptions(false);
   }
 
@@ -68,6 +76,33 @@ export default function CatalogProductCard({
             />
           </div>
         </Link>
+        <WishlistButton
+          className="ut-catalog-wishlist-button"
+          productName={product.name}
+          productSlug={product.slug}
+        />
+        {product.images.length > 1 && (
+          <div
+            aria-label="Product image navigation"
+            className="ut-catalog-card-image-nav"
+            role="group"
+          >
+            <button
+              aria-label={`Previous image of ${product.name}`}
+              onClick={() => changeImage(-1)}
+              type="button"
+            >
+              <ChevronLeft aria-hidden="true" size={18} />
+            </button>
+            <button
+              aria-label={`Next image of ${product.name}`}
+              onClick={() => changeImage(1)}
+              type="button"
+            >
+              <ChevronRight aria-hidden="true" size={18} />
+            </button>
+          </div>
+        )}
         <ProductOfferBadge
           className="ut-product-offer-badge--catalog"
           product={product}

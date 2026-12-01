@@ -1,9 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Eye, X } from "lucide-react";
-import Link from "next/link";
+import {
+  Check,
+  Eye,
+  ShoppingCart,
+  Star,
+  X,
+  Zap,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCart } from "@/components/CartProvider";
 import ProductPrice from "@/components/ProductPrice";
 import type { StoreProduct } from "@/data/products";
 
@@ -16,15 +24,13 @@ export default function ProductDetailsLink({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [added, setAdded] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const suppressHoverRef = useRef(false);
   const titleId = useId();
-  const details =
-    product.specifications.length > 0
-      ? product.specifications
-          .slice(0, 4)
-          .map(({ label, value }) => `${label}: ${value}`)
-      : product.features.slice(0, 4);
+  const { addItem } = useCart();
+  const router = useRouter();
+  const details = product.features.slice(0, 4);
 
   const closeDialog = useCallback(() => {
     suppressHoverRef.current = true;
@@ -143,29 +149,61 @@ export default function ProductDetailsLink({
                   {product.brand !== "Other" && <span>{product.brand}</span>}
                 </div>
                 <h2 id={titleId}>{product.name}</h2>
-                <ProductPrice
-                  className="ut-product-quick-view-price"
-                  product={product}
-                />
-                <p>{product.summary}</p>
-                <h3>
-                  {product.specifications.length > 0
-                    ? "Key specifications"
-                    : "Key features"}
-                </h3>
-                <ul>
+                <div className="ut-product-quick-view-price-row">
+                  <ProductPrice
+                    className="ut-product-quick-view-price"
+                    product={product}
+                  />
+                  <span
+                    aria-label={`Sample rating: ${product.sampleRating.toFixed(1)} out of 5`}
+                    className="ut-product-quick-view-rating"
+                  >
+                    <Star aria-hidden="true" fill="currentColor" size={15} />
+                    {product.sampleRating.toFixed(1)}
+                    <span>Sample rating</span>
+                  </span>
+                </div>
+                <p className="ut-product-quick-view-summary">
+                  {product.summary}
+                </p>
+                <h3>Key features</h3>
+                <ul className="ut-product-quick-view-features">
                   {details.map((detail) => (
-                    <li key={detail}>{detail}</li>
+                    <li key={detail}>
+                      <Check aria-hidden="true" size={17} />
+                      <span>{detail}</span>
+                    </li>
                   ))}
                 </ul>
-                <Link
-                  className="ut-product-quick-view-link"
-                  href={`/products/${product.slug}`}
-                  onClick={closeDialog}
-                >
-                  Open product page
-                  <ArrowRight aria-hidden="true" size={16} />
-                </Link>
+                <div className="ut-product-quick-view-actions">
+                  <button
+                    className="ut-product-quick-view-add"
+                    onClick={() => {
+                      addItem(product.slug);
+                      setAdded(true);
+                    }}
+                    type="button"
+                  >
+                    {added ? (
+                      <Check aria-hidden="true" size={17} />
+                    ) : (
+                      <ShoppingCart aria-hidden="true" size={17} />
+                    )}
+                    {added ? "Added to cart" : "Add to cart"}
+                  </button>
+                  <button
+                    className="ut-product-quick-view-buy"
+                    onClick={() => {
+                      addItem(product.slug);
+                      closeDialog();
+                      router.push("/cart");
+                    }}
+                    type="button"
+                  >
+                    <Zap aria-hidden="true" size={17} />
+                    Buy now
+                  </button>
+                </div>
               </div>
             </div>
           </div>

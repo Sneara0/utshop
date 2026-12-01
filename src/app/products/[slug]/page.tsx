@@ -8,6 +8,7 @@ import ProductGallery from "@/components/ProductGallery";
 import ProductInformationTabs from "@/components/ProductInformationTabs";
 import ProductOfferBadge from "@/components/ProductOfferBadge";
 import ProductPrice from "@/components/ProductPrice";
+import WishlistButton from "@/components/WishlistButton";
 import { getProductBySlug, products } from "@/data/products";
 
 type ProductPageProps = {
@@ -123,19 +124,27 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
                   ))}
                 </ul>
               )}
-              {product.specifications.length > 5 && (
-                <Link
-                  className="ut-product-view-specifications"
-                  href="#ut-product-information"
-                >
-                  View full specifications <ArrowRight aria-hidden="true" size={14} />
-                </Link>
-              )}
+              {product.showFullSpecificationsLink !== false &&
+                product.specifications.length > 5 && (
+                  <Link
+                    className="ut-product-view-specifications"
+                    href="#ut-product-information"
+                  >
+                    View full specifications{" "}
+                    <ArrowRight aria-hidden="true" size={14} />
+                  </Link>
+                )}
             </section>
             <div className="ut-product-purchase-panel">
               <ProductDetailActions
                 productName={product.name}
                 productSlug={product.slug}
+              />
+              <WishlistButton
+                className="ut-product-wishlist-button"
+                productName={product.name}
+                productSlug={product.slug}
+                showLabel
               />
             </div>
           </div>

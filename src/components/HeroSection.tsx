@@ -13,12 +13,10 @@ const heroSlides = [
   {
     src: "/hero/1748862065-02_Main_Banner_592_x_276.jpg",
     alt: "Wireless headphone lifestyle banner",
-    href: "/category/gadget-entertainment/headphones-earbuds",
   },
   {
     src: "/hero/1755506480-1751951356-mobile-01-Main-Banner_-750-x-362-pixels.jpg",
     alt: "Smart home and office Bluetooth speaker",
-    href: "/category/gadget-entertainment",
   },
 ];
 
@@ -75,12 +73,10 @@ export default function HeroSection() {
           <div className="ut-hero-slider">
             <div className="ut-hero-slides">
               {heroSlides.map((slide, index) => (
-                <Link
+                <div
                   key={slide.src}
                   className={`ut-hero-slide ${index === activeSlide ? "ut-hero-slide-active" : ""}`}
-                  href={slide.href}
                   aria-hidden={index !== activeSlide}
-                  tabIndex={index === activeSlide ? 0 : -1}
                 >
                   <Image
                     src={slide.src}
@@ -89,7 +85,7 @@ export default function HeroSection() {
                     sizes="(max-width: 900px) 100vw, 820px"
                     priority={index === 0}
                   />
-                </Link>
+                </div>
               ))}
             </div>
 
@@ -116,12 +112,10 @@ export default function HeroSection() {
             <div className="ut-hero-promo-slider">
               <div className="ut-hero-slides">
                 {promoSlides.map((slide, index) => (
-                  <Link
+                  <div
                     key={slide.src}
                     className={`ut-hero-slide ${index === activePromo ? "ut-hero-slide-active" : ""}`}
-                    href={slide.href}
                     aria-hidden={index !== activePromo}
-                    tabIndex={index === activePromo ? 0 : -1}
                   >
                     <Image
                       src={slide.src}
@@ -129,38 +123,36 @@ export default function HeroSection() {
                       fill
                       sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 420px"
                     />
-                    <span className="ut-hero-promo-cta">
+                    <Link
+                      className="ut-hero-promo-cta"
+                      href={slide.href}
+                      tabIndex={index === activePromo ? 0 : -1}
+                    >
                       Shop now
                       <ArrowRight size={14} />
-                    </span>
-                  </Link>
+                    </Link>
+                  </div>
                 ))}
               </div>
             </div>
 
             <div className="ut-hero-pets">
-              <Link
-                href="/category/smart-home-office-solution"
-                aria-label="Shop automatic smart pet feeder"
-              >
+              <div>
                 <Image
                   src="/hero/smart-pet-feeder.png"
                   alt="Automatic smart pet feeder"
                   fill
                   sizes="(max-width: 560px) 50vw, (max-width: 900px) 25vw, 220px"
                 />
-              </Link>
-              <Link
-                href="/category/smart-home-office-solution"
-                aria-label="Shop pet water fountain"
-              >
+              </div>
+              <div>
                 <Image
                   src="/hero/pet-water-fountain.png"
                   alt="Wireless pet water fountain"
                   fill
                   sizes="(max-width: 560px) 50vw, (max-width: 900px) 25vw, 220px"
                 />
-              </Link>
+              </div>
             </div>
           </div>
         </div>

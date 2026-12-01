@@ -14,6 +14,7 @@ export type StoreProduct = {
   description: string;
   images: string[];
   features: string[];
+  showFullSpecificationsLink?: boolean;
 };
 
 export type ProductSpecification = {
@@ -255,6 +256,9 @@ const popularProductEntries: ProductEntry[] = [
       "A Kalobee smartwatch with an AMOLED display, health monitoring, and interchangeable straps.",
     images: [
       "1782536552-KALOBEE_SK44_Smartwatch__1_.jpg",
+      "kalobee-sk44-additional-1.png",
+      "kalobee-sk44-additional-2.png",
+      "kalobee-sk44-additional-3.png",
     ].map(featuredImagePath),
     features: [
       "AMOLED display",
@@ -283,6 +287,7 @@ const popularProductEntries: ProductEntry[] = [
       "Pan, tilt, and zoom design",
       "For streaming, meetings, and content creation",
     ],
+    showFullSpecificationsLink: false,
   },
   {
     slug: "smart-pet-feeder",
@@ -318,6 +323,9 @@ const newArrivalEntries: ProductEntry[] = [
     description: "A docking station designed to expand laptop connectivity.",
     images: [
       arrivalImagePath("1780727873-PULWTOP_Laptop_Docking_Station.jpg"),
+      arrivalImagePath("pultop-laptop-docking-station-additional-1.png"),
+      arrivalImagePath("pultop-laptop-docking-station-additional-2.png"),
+      arrivalImagePath("pultop-laptop-docking-station-additional-3.png"),
     ],
     features: ["Laptop docking station", "Computer accessories"],
   },
@@ -328,7 +336,13 @@ const newArrivalEntries: ProductEntry[] = [
     priceUsd: 120,
     summary: "Camera for video meetings",
     description: "An EMEET SmartCam for video meetings and conferencing.",
-    images: [arrivalImagePath("1775551343-EMEET_SmartCam_S600L__1_.webp")],
+    images: [
+      arrivalImagePath("1775551343-EMEET_SmartCam_S600L__1_.webp"),
+      arrivalImagePath("emeet-smartcam-s600l-additional-1.png"),
+      arrivalImagePath("emeet-smartcam-s600l-additional-2.png"),
+      arrivalImagePath("emeet-smartcam-s600l-additional-3.png"),
+      arrivalImagePath("emeet-smartcam-s600l-additional-4.png"),
+    ],
     features: ["Video conferencing camera"],
   },
   {
@@ -338,7 +352,16 @@ const newArrivalEntries: ProductEntry[] = [
     priceUsd: 65,
     summary: "Speakerphone for calls and meetings",
     description: "An EMEET speakerphone for calls and conference meetings.",
-    images: [arrivalImagePath("1761112927-EMEET_OfficeCore_M0_Plus__1_.webp")],
+    images: [
+      arrivalImagePath("1761112927-EMEET_OfficeCore_M0_Plus__1_.webp"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-1.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-2.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-3.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-4.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-5.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-6.png"),
+      arrivalImagePath("emeet-officecore-m0-plus-additional-7.png"),
+    ],
     features: ["Conference speakerphone"],
   },
   {
@@ -352,6 +375,8 @@ const newArrivalEntries: ProductEntry[] = [
       arrivalImagePath(
         "1758603389-120W_Fast_Charger_5_Ports__3PD_Type_C_and_2_USB___1_.jpg",
       ),
+      arrivalImagePath("120w-5-port-fast-charger-additional-1.png"),
+      arrivalImagePath("120w-5-port-fast-charger-additional-2.png"),
     ],
     features: ["120W charging", "Five charging ports"],
   },
@@ -363,7 +388,11 @@ const newArrivalEntries: ProductEntry[] = [
     priceUsd: null,
     summary: "Headset for office audio",
     description: "A headset for office calls and audio.",
-    images: [arrivalImagePath("1789362811-UB200T.jpg")],
+    images: [
+      arrivalImagePath("1789362811-UB200T.jpg"),
+      arrivalImagePath("emeet-ub200t-headset-additional-1.png"),
+      arrivalImagePath("emeet-ub200t-headset-additional-2.png"),
+    ],
     features: ["Office headset"],
   },
   {
@@ -373,7 +402,12 @@ const newArrivalEntries: ProductEntry[] = [
     priceUsd: null,
     summary: "Wireless webcam",
     description: "An EMEET PIXY wireless webcam.",
-    images: [arrivalImagePath("1785213484-EMEET_PIXY_Wireless_2.webp")],
+    images: [
+      arrivalImagePath("1785213484-EMEET_PIXY_Wireless_2.webp"),
+      arrivalImagePath("emeet-pixy-wireless-2-additional-1.png"),
+      arrivalImagePath("emeet-pixy-wireless-2-additional-2.png"),
+      arrivalImagePath("emeet-pixy-wireless-2-additional-3.png"),
+    ],
     features: ["Wireless webcam"],
   },
   {
@@ -383,7 +417,11 @@ const newArrivalEntries: ProductEntry[] = [
     priceUsd: null,
     summary: "Webcam for video conferencing",
     description: "An EMEET R2 webcam for video conferencing.",
-    images: [arrivalImagePath("1785131043-r2_front.webp")],
+    images: [
+      arrivalImagePath("1785131043-r2_front.webp"),
+      arrivalImagePath("emeet-r2-webcam-additional-1.png"),
+      arrivalImagePath("emeet-r2-webcam-additional-2.png"),
+    ],
     features: ["Video conferencing webcam"],
   },
   {
@@ -398,6 +436,9 @@ const newArrivalEntries: ProductEntry[] = [
       arrivalImagePath(
         "Anti-Blue-Light-Multi-Function-Intelligent-for-Bluetooth-Glasses-Voice-Call-Music-Listening-1.jpg",
       ),
+      arrivalImagePath("bluetooth-smart-glasses-additional-1.png"),
+      arrivalImagePath("bluetooth-smart-glasses-additional-2.png"),
+      arrivalImagePath("bluetooth-smart-glasses-additional-3.png"),
     ],
     features: [
       "Bluetooth voice calls",
@@ -417,6 +458,8 @@ const newArrivalEntries: ProductEntry[] = [
       arrivalImagePath(
         "Inbertec-Standard-Noise-Cancelling-USB-3.5mm-Head-Phone-for-office-Home-Duo-C10DJU-3.webp",
       ),
+      arrivalImagePath("inbertec-noise-cancelling-headset-additional-1.png"),
+      arrivalImagePath("inbertec-noise-cancelling-headset-additional-2.png"),
     ],
     features: ["Noise-cancelling headset", "USB and 3.5mm connections"],
   },
@@ -448,7 +491,11 @@ const bestSellingProductEntries: ProductEntry[] = [
     priceUsd: 25,
     summary: "Memory module for laptops",
     description: "Laptop RAM for compatible computer systems.",
-    images: [bestSellingImagePath("1750657270-laptop_ram.jpg")],
+    images: [
+      bestSellingImagePath("1750657270-laptop_ram.jpg"),
+      bestSellingImagePath("laptop-ram-additional-1.png"),
+      bestSellingImagePath("laptop-ram-additional-2.png"),
+    ],
     features: ["Laptop memory module"],
   },
   {
@@ -458,7 +505,12 @@ const bestSellingProductEntries: ProductEntry[] = [
     priceUsd: 39.99,
     summary: "Headset for calls and meetings",
     description: "An EMEET GeniusCall HS50 headset for calls and meetings.",
-    images: [bestSellingImagePath("1761472044-EMEET_GeniusCall_HS50__1_.webp")],
+    images: [
+      bestSellingImagePath("1761472044-EMEET_GeniusCall_HS50__1_.webp"),
+      bestSellingImagePath("emeet-geniuscall-hs50-additional-1.png"),
+      bestSellingImagePath("emeet-geniuscall-hs50-additional-2.png"),
+      bestSellingImagePath("emeet-geniuscall-hs50-additional-3.png"),
+    ],
     features: ["Office headset", "Calls and meetings"],
   },
   {
@@ -470,6 +522,8 @@ const bestSellingProductEntries: ProductEntry[] = [
     description: "A Dell EMC PowerEdge T440 tower server.",
     images: [
       bestSellingImagePath("Dell-EMC-PowerEdge-T440-Tower-Server.webp"),
+      bestSellingImagePath("dell-emc-poweredge-t440-additional-1.png"),
+      bestSellingImagePath("dell-emc-poweredge-t440-additional-2.png"),
     ],
     features: ["Tower server"],
   },
@@ -485,6 +539,8 @@ const bestSellingProductEntries: ProductEntry[] = [
       bestSellingImagePath(
         "DG08-Bone-Conduction-Headphones-BT5.3-Wireless-Earphones-IPX6-with-Mic.webp",
       ),
+      bestSellingImagePath("dg08-bone-conduction-headphones-additional-1.png"),
+      bestSellingImagePath("dg08-bone-conduction-headphones-additional-2.png"),
     ],
     features: [
       "Bone-conduction design",
@@ -505,6 +561,9 @@ const bestSellingProductEntries: ProductEntry[] = [
       bestSellingImagePath(
         "Digital-Display-USB-Rechargeable-High-Speed-Mini-Hand-Held-Foldable-Cooling-Fan-3.jpg",
       ),
+      bestSellingImagePath("digital-display-mini-handheld-fan-additional-1.png"),
+      bestSellingImagePath("digital-display-mini-handheld-fan-additional-2.png"),
+      bestSellingImagePath("digital-display-mini-handheld-fan-additional-3.png"),
     ],
     features: [
       "USB rechargeable",
@@ -519,7 +578,12 @@ const bestSellingProductEntries: ProductEntry[] = [
     priceUsd: null,
     summary: "UTIM USB flash drive",
     description: "A UTIM USB pen drive for portable file storage.",
-    images: [bestSellingImagePath("utim-pendrive-1.png")],
+    images: [
+      bestSellingImagePath("utim-pendrive-1.png"),
+      bestSellingImagePath("utim-pen-drive-additional-1.png"),
+      bestSellingImagePath("utim-pen-drive-additional-2.png"),
+      bestSellingImagePath("utim-pen-drive-additional-3.png"),
+    ],
     features: ["Portable USB storage"],
   },
   {
@@ -529,7 +593,11 @@ const bestSellingProductEntries: ProductEntry[] = [
     priceUsd: null,
     summary: "Memory module for desktop computers",
     description: "UTIM RAM for compatible desktop computer systems.",
-    images: [bestSellingImagePath("utim-resktop-ram.webp")],
+    images: [
+      bestSellingImagePath("utim-resktop-ram.webp"),
+      bestSellingImagePath("utim-desktop-ram-additional-1.png"),
+      bestSellingImagePath("utim-desktop-ram-additional-2.png"),
+    ],
     features: ["Desktop memory module"],
   },
 ];
@@ -548,6 +616,14 @@ const additionalCategoryProducts: ProductEntry[] = [
         "software",
         "eset-internet-security-single-user-1-year.png",
       ),
+      categoryProductImagePath(
+        "software",
+        "eset-internet-security-single-user-additional-1.png",
+      ),
+      categoryProductImagePath(
+        "software",
+        "eset-internet-security-single-user-additional-2.png",
+      ),
     ],
     features: ["Internet security software", "Single-user license", "1-year term"],
   },
@@ -561,7 +637,15 @@ const additionalCategoryProducts: ProductEntry[] = [
     images: [
       categoryProductImagePath(
         "software",
+        "microsoft-office-professional-plus-2021-additional-1.png",
+      ),
+      categoryProductImagePath(
+        "software",
         "microsoft-office-professional-plus-2021.png",
+      ),
+      categoryProductImagePath(
+        "software",
+        "microsoft-office-professional-plus-2021-additional-2.png",
       ),
     ],
     features: ["Office productivity software", "2021 edition"],
@@ -573,7 +657,11 @@ const additionalCategoryProducts: ProductEntry[] = [
     priceUsd: null,
     summary: "Microsoft Windows 11 Professional",
     description: "Microsoft Windows 11 Professional software license.",
-    images: [categoryProductImagePath("software", "windows-11-pro.png")],
+    images: [
+      categoryProductImagePath("software", "windows-11-pro.png"),
+      categoryProductImagePath("software", "windows-11-pro-additional-1.png"),
+      categoryProductImagePath("software", "windows-11-pro-additional-2.png"),
+    ],
     features: ["Windows operating system", "Professional edition"],
   },
   {
@@ -583,7 +671,11 @@ const additionalCategoryProducts: ProductEntry[] = [
     priceUsd: null,
     summary: "Microsoft Windows 10 Professional",
     description: "Microsoft Windows 10 Professional software license.",
-    images: [categoryProductImagePath("software", "windows-10-pro.png")],
+    images: [
+      categoryProductImagePath("software", "windows-10-pro.png"),
+      categoryProductImagePath("software", "windows-10-pro-additional-1.png"),
+      categoryProductImagePath("software", "windows-10-pro-additional-2.png"),
+    ],
     features: ["Windows operating system", "Professional edition"],
   },
   {
@@ -624,6 +716,8 @@ const additionalCategoryProducts: ProductEntry[] = [
     description: "A KSTAR HP930C 3000VA online UPS for backup power.",
     images: [
       categoryProductImagePath("ups", "kstar-hp930c-3000va.png"),
+      categoryProductImagePath("ups", "kstar-hp930c-3000va-additional-1.png"),
+      categoryProductImagePath("ups", "kstar-hp930c-3000va-additional-2.png"),
     ],
     features: ["3000VA capacity", "Online UPS"],
   },
@@ -636,6 +730,9 @@ const additionalCategoryProducts: ProductEntry[] = [
     description: "A Prolink 650VA offline UPS for backup power.",
     images: [
       categoryProductImagePath("ups", "prolink-650va-offline.png"),
+      categoryProductImagePath("ups", "prolink-650va-offline-additional-1.png"),
+      categoryProductImagePath("ups", "prolink-650va-offline-additional-2.png"),
+      categoryProductImagePath("ups", "prolink-650va-offline-additional-3.png"),
     ],
     features: ["650VA capacity", "Offline UPS"],
   },
@@ -648,6 +745,8 @@ const additionalCategoryProducts: ProductEntry[] = [
     description: "A KSTAR MEMO III 6K S 6KVA backup power UPS.",
     images: [
       categoryProductImagePath("ups", "kstar-memo-iii-6kva.png"),
+      categoryProductImagePath("ups", "kstar-memo-iii-6kva-additional-1.png"),
+      categoryProductImagePath("ups", "kstar-memo-iii-6kva-additional-2.png"),
     ],
     features: ["6KVA capacity", "KSTAR MEMO III series"],
   },
@@ -660,6 +759,8 @@ const additionalCategoryProducts: ProductEntry[] = [
     description: "A KSTAR 650VA offline UPS for backup power.",
     images: [
       categoryProductImagePath("ups", "kstar-650va-offline.png"),
+      categoryProductImagePath("ups", "kstar-650va-offline-additional-1.png"),
+      categoryProductImagePath("ups", "kstar-650va-offline-additional-2.png"),
     ],
     features: ["650VA capacity", "Offline UPS"],
   },
@@ -672,6 +773,8 @@ const additionalCategoryProducts: ProductEntry[] = [
     description: "A Prolink 1200VA offline UPS for backup power.",
     images: [
       categoryProductImagePath("ups", "prolink-1200va-offline.png"),
+      categoryProductImagePath("ups", "prolink-1200va-offline-additional-1.png"),
+      categoryProductImagePath("ups", "prolink-1200va-offline-additional-2.png"),
     ],
     features: ["1200VA capacity", "Offline UPS"],
   },

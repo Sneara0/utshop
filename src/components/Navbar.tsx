@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
+import { useWishlist } from "@/components/WishlistProvider";
 
 const categories = [
   {
@@ -63,6 +64,8 @@ const categories = [
 
 export default function Navbar() {
   const { itemCount } = useCart();
+  const { items: wishlistItems } = useWishlist();
+  const wishlistCount = wishlistItems.length;
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,12 +101,20 @@ export default function Navbar() {
           />
           <button type="submit" aria-label="Search">
             <Search size={20} strokeWidth={2} />
+            <span>Search</span>
           </button>
         </form>
 
         <nav className="ut-actions" aria-label="User actions">
-          <Link href="/wishlist" aria-label="Wishlist">
+          <Link
+            href="/wishlist"
+            aria-label={`Wishlist, ${wishlistCount} saved ${wishlistCount === 1 ? "item" : "items"}`}
+            className="ut-wishlist ut-cart"
+          >
             <Heart size={24} strokeWidth={1.8} />
+            <span aria-hidden="true">
+              {wishlistCount > 99 ? "99+" : wishlistCount}
+            </span>
           </Link>
           <Link
             href="/cart"
@@ -191,12 +202,21 @@ export default function Navbar() {
         </div>
 
         <nav className={`ut-links ${mobileOpen ? "ut-links-open" : ""}`} aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/products">Shop</Link>
-          <Link href="/track-order">Track Order</Link>
-          <Link href="/offers">Offers</Link>
-          <Link href="/about">About Us</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/" onClick={() => setMobileOpen(false)}>Home</Link>
+          <Link href="/products" onClick={() => setMobileOpen(false)}>Shop</Link>
+          <Link href="/track-order" onClick={() => setMobileOpen(false)}>Track Order</Link>
+          <Link href="/offers" onClick={() => setMobileOpen(false)}>Offers</Link>
+          <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact</Link>
+          <div className="ut-mobile-utility-links">
+            <Link href="/wishlist" onClick={() => setMobileOpen(false)}>
+              <Heart aria-hidden="true" size={18} />
+              Wishlist ({wishlistCount})
+            </Link>
+            <Link href="/cart" onClick={() => setMobileOpen(false)}>
+              <ShoppingCart aria-hidden="true" size={18} />
+              Cart ({itemCount})
+            </Link>
+          </div>
         </nav>
       </div>
     </header>

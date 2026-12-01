@@ -3,8 +3,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import CatalogProductCard from "@/components/CatalogProductCard";
-import CategoryBanner from "@/components/CategoryBanner";
-import CategoryProductCard from "@/components/CategoryProductCard";
 import PriceRangeFilter from "@/components/PriceRangeFilter";
 import { categoryProductGroups } from "@/data/categoryProductGroups";
 import { getCategorySlug, getProductBySlug, products } from "@/data/products";
@@ -132,12 +130,6 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
               <p>Browse our gadgets, smart home picks, and everyday tech.</p>
             )}
           </div>
-          {selectedGroup && (
-            <Link className="ut-category-results-view-all" href="/products">
-              View all products
-              <ArrowRight aria-hidden="true" size={16} />
-            </Link>
-          )}
         </div>
       </div>
       <div className="ut-catalog-layout">
@@ -273,36 +265,7 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
               {filteredProducts.length === 1 ? "product" : "products"}
             </span>
           </div>
-          {selectedGroup && filteredProducts.length > 0 ? (
-            <>
-              <div className="ut-category-results-layout">
-                <CategoryBanner
-                  category={selectedGroup}
-                  className="ut-category-results-banner"
-                  showCta
-                />
-                <div className="ut-category-results-grid">
-                  {filteredProducts.slice(0, 4).map((product) => (
-                    <CategoryProductCard
-                      key={product.slug}
-                      product={product}
-                      showSampleRating
-                    />
-                  ))}
-                </div>
-              </div>
-              {filteredProducts.length > 4 && (
-                <section className="ut-category-more">
-                  <h2>More in {selectedGroup.name}</h2>
-                  <div className="ut-catalog-grid ut-products-page-grid">
-                    {filteredProducts.slice(4).map((product) => (
-                      <CatalogProductCard key={product.slug} product={product} />
-                    ))}
-                  </div>
-                </section>
-              )}
-            </>
-          ) : filteredProducts.length > 0 ? (
+          {filteredProducts.length > 0 ? (
             <div className="ut-catalog-grid ut-products-page-grid">
               {filteredProducts.map((product) => (
                 <CatalogProductCard key={product.slug} product={product} />
