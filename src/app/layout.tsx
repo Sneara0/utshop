@@ -7,6 +7,7 @@ import SmoothScrollProvider from "@/components/shared/SmoothScrollProvider";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppChat from "@/components/WhatsAppChat";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Navbar/>
                 {children}
                 <Footer/>
+                <WhatsAppChat/>
                 </SmoothScrollProvider>
             </GsapProvider>
           </WishlistProvider>

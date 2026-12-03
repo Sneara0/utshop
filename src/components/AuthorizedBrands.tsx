@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 const brands = [
   {
@@ -58,10 +57,6 @@ export default function AuthorizedBrands() {
           <h2 id="ut-authorized-brands-title">Trusted brands</h2>
           <p>Shop original products from the brands we proudly support.</p>
         </div>
-        <Link className="ut-popular-view-all" href="/products">
-          View all products
-          <ArrowRight size={17} aria-hidden="true" />
-        </Link>
       </div>
 
       <div
